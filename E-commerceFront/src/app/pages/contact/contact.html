@@ -1,0 +1,111 @@
+<section class="contact-section">
+  <div class="contact-info-card">
+    <div class="info-group">
+      <div class="icon-header">
+        <span class="icon call-icon">📞</span>
+        <h3 class="title">Call To Us</h3>
+      </div>
+      <p class="desc">We Are Available 24/7, 7 Days A Week.</p>
+      <p class="phone">Phone: +8801611112222</p>
+    </div>
+    
+    <hr>
+    
+    <div class="info-group">
+      <div class="icon-header">
+        <span class="icon write-icon">✉️</span>
+        <h3 class="title">Write To Us</h3>
+      </div>
+      <p class="desc">Fill Out Our Form And We Will Contact You Within 24 Hours.</p>
+      <a href="mailto:ziadbobo78@gmail.com"  class="email">Emails: ziadbobo78@gmail.com</a>
+      <p class="email">Emails: Support@Exclusive.com</p>
+    </div>
+  </div>
+
+  <div class="contact-form-card">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-row">
+        
+        <div class="input-group">
+          <input 
+            id="name" 
+            type="text" 
+            formControlName="name" 
+            class="form-control"
+            (focus)="onFocus('name')"
+            (blur)="onBlur()"
+          >
+          <label 
+            for="name" 
+            class="float-label"
+            [class.floating]="f['name'].value || focusedControl === 'name'"
+          >
+            Your name
+          </label>
+          @if (f['name'].errors && (f['name'].dirty || f['name'].touched)) {
+            <div class="validation-message">
+              Name is required.
+            </div>
+          }
+        </div>
+
+        <div class="input-group">
+          <input 
+            id="email" 
+            type="email" 
+            formControlName="email" 
+            class="form-control"
+            (focus)="onFocus('email')"
+            (blur)="onBlur()"
+          >
+          <label 
+            for="email" 
+            class="float-label"
+            [class.floating]="f['email'].value || focusedControl === 'email'"
+          >
+            Your Email
+          </label>
+          @if (f['email'].errors && (f['email'].dirty || f['email'].touched)) {
+            <div class="validation-message">
+              @if (f['email'].errors['required']) {
+                Email is required.
+              } @else if (f['email'].errors['email']) {
+                Must be a valid email.
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="input-group message-group">
+        <textarea 
+          id="message" 
+          formControlName="message" 
+          rows="8" 
+          class="form-control"
+          (focus)="onFocus('message')"
+          (blur)="onBlur()"
+        ></textarea>
+        <label 
+          for="message" 
+          class="float-label textarea-label"
+          [class.floating]="f['message'].value || focusedControl === 'message'"
+        >
+          Your Message
+        </label>
+        @if (f['message'].errors && (f['message'].dirty || f['message'].touched)) {
+          <div class="validation-message">
+            Message is required.
+          </div>
+        }
+      </div>
+
+      <div class="submit-container">
+        <button type="submit" class="send-message-btn">
+          Send Message
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

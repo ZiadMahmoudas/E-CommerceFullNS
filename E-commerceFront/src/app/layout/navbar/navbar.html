@@ -1,0 +1,237 @@
+<div class="ticker-bar">
+     
+  <div class="ticker-content-wrapper">
+           
+    <div class="ticker-content">
+       
+      <span class="ticker-icon runner" role="img" aria-label="runner">🏃</span>
+        {{ tickerMessage }}  
+      <span
+        class="ticker-icon basket-jump"
+        role="img"
+        aria-label="shopping basket"
+        >🧺</span
+      >
+        <a href="#" class="shop-now-link">Shop Now</a>  
+      <span class="ticker-icon bag-static" role="img" aria-label="shopping bag"
+        >🛍️</span
+      >
+             
+    </div>
+           
+    <div class="ticker-content" aria-hidden="true">
+       
+      <span class="ticker-icon runner" role="img" aria-label="runner">🏃</span>
+        {{ tickerMessage }}  
+      <span
+        class="ticker-icon basket-jump"
+        role="img"
+        aria-label="shopping basket"
+        >🧺</span
+      >
+        <a href="#" class="shop-now-link">Shop Now</a>  
+      <span class="ticker-icon bag-static" role="img" aria-label="shopping bag"
+        >🛍️</span
+      >
+             
+    </div>
+       
+  </div>
+</div>
+
+<nav class="main-navbar">
+  <div class="container">
+    <div class="navbar-desktop">
+      <div class="logo">
+        <a routerLink="/Home">Exclusive</a>
+      </div>
+
+      <ul class="nav-links desktop-links">
+        <li
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a routerLink="/Home">Home</a>
+        </li>
+        <li
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a
+            routerLink="/Contact"
+            >Contact</a
+          >
+        </li>
+        @if(roles()){
+          <li><a routerLink="/admin" routerLinkActive="active">Dashboard</a></li>
+        }
+        <li><a routerLink="/About" routerLinkActive="active">About</a></li>
+
+        <li class="dropdown-parent">
+          <a routerLink="/Products" class="dropdown-toggle">Products</a>
+        </li>
+      </ul>
+
+      <div class="nav-tools desktop-tools">
+        <div class="search-bar">
+          <input type="text" placeholder="what are you looking for?" />
+          <button type="submit" aria-label="Search">🔍</button>
+        </div>
+        @if(isAccess){
+               <div class="user-dropdown-container">
+  <button 
+    class="user-icon-btn" 
+    (click)="toggleDropdown()"
+    aria-label="User menu"
+  >
+    <i class="fa-regular fa-user"></i>
+  </button>
+
+  <div class="dropdown-menu" [class.open]="isDropdownOpen">
+    <div class="dropdown-arrow"></div>
+    
+    <button class="dropdown-item" (click)="navigateToWishlist()">
+      <i class="fa-regular fa-heart"></i>
+      <span>Wishlist</span>
+    </button>
+
+    <button class="dropdown-item" (click)="navigateToCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Cart</span>
+    </button>
+
+    <button class="dropdown-item" (click)="navigateToMyAccount()">
+      <i class="fa-regular fa-user"></i>
+      <span>My Account</span>
+    </button>
+  </div>
+</div>
+        <a (click)="logout()" routerLink="/login" class="btn btn-danger">Logout</a>
+        }
+        @else{
+   <a routerLink="/login" class="nav-button login">Login</a>
+        <a routerLink="/register" class="nav-button signup">Sign Up</a>
+        }
+      </div>
+    </div>
+
+    <div class="navbar-mobile">
+      <div class="logo">
+        <a routerLink="/Home">Exclusive</a>
+      </div>
+
+      <div class="nav-mobile-controls">
+        <button
+          class="mobile-search-toggle"
+          (click)="toggleMobileSearch()"
+          aria-label="Toggle Search"
+        >
+          🔍
+        </button>
+
+        <button
+          class="mobile-menu-toggle"
+          (click)="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+        >
+          <span *ngIf="!isMobileMenuOpen">☰</span>
+          <span *ngIf="isMobileMenuOpen">✖</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="mobile-sidenav-overlay"
+    [class.open]="isMobileMenuOpen"
+    (click)="closeMobileMenu()"
+    (keydown.escape)="closeMobileMenu()"
+    tabindex="0"
+  >
+    <div
+      class="mobile-sidenav"
+      [class.open]="isMobileMenuOpen"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="sidenav-header">
+        <div class="logo">
+          <a routerLink="/">Exclusive</a>
+        </div>
+        <button
+          class="close-menu-btn"
+          (click)="closeMobileMenu()"
+          aria-label="Close Menu"
+        >
+          ✖
+        </button>
+      </div>
+      <ul class="nav-links mobile-links">
+        <li>
+          <a
+            routerLink="/Home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/Contact"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Contact</a
+          >
+        </li>
+        <li><a routerLink="/About" routerLinkActive="active">About</a></li>
+        @if(roles()){
+          <li><a routerLink="/admin" routerLinkActive="active">Dashboard</a></li>
+        }
+        <li class="dropdown-parent">
+          <a routerLink="/Products" class="dropdown-toggle">Products</a>
+        </li>
+       @if(isAccess){
+               <div class="user-dropdown-container">
+  <button 
+    class="user-icon-btn" 
+    (click)="toggleDropdown()"
+    aria-label="User menu"
+  >
+    <i class="fa-regular fa-user"></i>
+  </button>
+
+  <div class="dropdown-menu" [class.open]="isDropdownOpen">
+    <div class="dropdown-arrow"></div>
+    
+    <button class="dropdown-item" (click)="navigateToWishlist()">
+      <i class="fa-regular fa-heart"></i>
+      <span>Wishlist</span>
+    </button>
+
+    <button class="dropdown-item" (click)="navigateToCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Cart</span>
+    </button>
+
+    <button class="dropdown-item" (click)="navigateToMyAccount()">
+      <i class="fa-regular fa-user"></i>
+      <span>My Account</span>
+    </button>
+  </div>
+</div>
+
+        <a (click)="logout()" routerLink="/login" class="btn btn-danger">Logout</a>
+        }
+        @else{
+   <a routerLink="/login" class="nav-button login">Login</a>
+        <a routerLink="/register" class="nav-button signup">Sign Up</a>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="isMobileSearchVisible" class="search-bar mobile-search-bar">
+            <input type="text" placeholder="what are you looking for?" />      
+      <button type="submit" aria-label="Search">🔍</button>    
+  </div>
+</nav>
+

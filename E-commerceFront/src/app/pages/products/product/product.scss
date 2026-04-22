@@ -1,0 +1,933 @@
+// ============================================
+// المتغيرات
+// ============================================
+$primary-color: #2563eb;
+$danger-color: #ef4444;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$text-dark: #1f2937;
+$text-medium: #6b7280;
+$text-light: #9ca3af;
+$border-color: #e5e7eb;
+$bg-light: #f9fafb;
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+$transition: all 0.3s ease;
+
+// ============================================
+// الصفحة الرئيسية
+// ============================================
+.product-detail-page {
+  padding: 30px;
+  background-color: $bg-light;
+  min-height: 100vh;
+
+  @media (max-width: 768px) {
+    padding: 20px 15px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: $text-dark;
+    border: 1px solid $border-color;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 25px;
+    transition: $transition;
+    box-shadow: $shadow-sm;
+
+    i {
+      font-size: 0.9em;
+    }
+
+    &:hover {
+      background: $primary-color;
+      color: white;
+      border-color: $primary-color;
+      transform: translateX(-5px);
+    }
+  }
+
+  .product-content-wrapper {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: $shadow-md;
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      padding: 30px 20px;
+      gap: 30px;
+    }
+  }
+}
+
+// ============================================
+// قسم الصور (Gallery)
+// ============================================
+.product-gallery {
+  flex: 0 0 520px;
+  display: flex;
+  gap: 20px;
+
+  @media (max-width: 992px) {
+    flex: 1 1 auto;
+  }
+
+  @media (max-width: 576px) {
+    flex-direction: column-reverse;
+  }
+
+  .thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @media (max-width: 576px) {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    .thumbnail-item {
+      width: 90px;
+      height: 90px;
+      border: 2px solid $border-color;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 8px;
+      background: white;
+      transition: $transition;
+
+      @media (max-width: 576px) {
+        width: 70px;
+        height: 70px;
+      }
+
+      &:hover {
+        border-color: $primary-color;
+        transform: translateY(-3px);
+        box-shadow: $shadow-sm;
+      }
+
+      &.active {
+        border-color: $primary-color;
+        border-width: 3px;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  }
+
+  .main-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $bg-light;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      max-width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+
+      // عند تغيير الصورة
+      &.is-changing {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+  }
+}
+
+// ============================================
+// قسم التفاصيل
+// ============================================
+.product-details {
+  flex: 1;
+
+  .product-title {
+    font-size: 2.2em;
+    color: $text-dark;
+    margin: 0 0 15px 0;
+    font-weight: 700;
+    line-height: 1.3;
+
+    @media (max-width: 576px) {
+      font-size: 1.8em;
+    }
+  }
+
+  .rating-stock-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      i {
+        color: #fbbf24;
+        font-size: 1.1em;
+
+        &.half {
+          opacity: 0.7;
+        }
+      }
+
+      .reviews-link {
+        background: none;
+        border: none;
+        color: $primary-color;
+        cursor: pointer;
+        font-weight: 600;
+        margin-left: 8px;
+        text-decoration: underline;
+        transition: $transition;
+
+        &:hover {
+          color: darken($primary-color, 10%);
+        }
+      }
+    }
+
+    .stock-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: $text-medium;
+
+      .separator-text {
+        color: $border-color;
+      }
+
+      .in-stock {
+        color: $success-color;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        &::before {
+          content: '';
+          width: 8px;
+          height: 8px;
+          background: $success-color;
+          border-radius: 50%;
+          display: inline-block;
+        }
+      }
+    }
+  }
+
+  .price-big {
+    font-size: 2.2em;
+    font-weight: 800;
+    color: $primary-color;
+    margin: 20px 0;
+
+    @media (max-width: 576px) {
+      font-size: 1.8em;
+    }
+  }
+
+  .short-description {
+    color: $text-medium;
+    line-height: 1.7;
+    font-size: 1.05em;
+    margin-bottom: 25px;
+  }
+
+  .separator {
+    border: none;
+    border-top: 1px solid $border-color;
+    margin: 25px 0;
+  }
+
+  .purchase-options {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .quantity-control {
+      display: flex;
+      border: 2px solid $border-color;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+
+      .qty-btn {
+        background: $bg-light;
+        border: none;
+        width: 45px;
+        height: 45px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: $transition;
+        color: $text-dark;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover:not(:disabled) {
+          background: $primary-color;
+          color: white;
+        }
+
+        &:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+        }
+      }
+
+      .qty-input {
+        width: 60px;
+        text-align: center;
+        border: none;
+        font-size: 1.1em;
+        font-weight: 700;
+        color: $text-dark;
+        background: white;
+      }
+    }
+
+    .buy-now-btn {
+      background: linear-gradient(135deg, $danger-color, darken($danger-color, 10%));
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05em;
+      cursor: pointer;
+      transition: $transition;
+      box-shadow: $shadow-sm;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      i {
+        font-size: 1.1em;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .total-price-line {
+    font-size: 1.15em;
+    color: $text-medium;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: $bg-light;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .label {
+      font-weight: 600;
+    }
+
+    .total-amount {
+      color: $primary-color;
+      font-weight: 800;
+      font-size: 1.3em;
+    }
+  }
+
+  .action-btn-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+
+    .add-to-cart-btn {
+      flex: 1;
+      background: $text-dark;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1em;
+      cursor: pointer;
+      transition: $transition;
+      box-shadow: $shadow-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      i {
+        font-size: 1.1em;
+      }
+
+      &:hover {
+        background: $primary-color;
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+      }
+    }
+
+    .wishlist-btn {
+      width: 55px;
+      height: 55px;
+      background: white;
+      border: 2px solid $danger-color;
+      color: $danger-color;
+      border-radius: 8px;
+      font-size: 1.3em;
+      cursor: pointer;
+      transition: $transition;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: $danger-color;
+        color: white;
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .delivery-info-box {
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 20px;
+    background: $bg-light;
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+
+      .icon-container {
+        width: 45px;
+        height: 45px;
+        background: white;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: $shadow-sm;
+
+        i {
+          font-size: 1.3em;
+          color: $primary-color;
+        }
+      }
+
+      .text-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .info-title {
+          font-weight: 700;
+          color: $text-dark;
+          font-size: 1.05em;
+        }
+
+        .info-desc {
+          font-size: 0.9em;
+          color: $text-medium;
+          line-height: 1.5;
+
+          a {
+            color: $primary-color;
+            text-decoration: underline;
+
+            &:hover {
+              color: darken($primary-color, 10%);
+            }
+          }
+        }
+      }
+    }
+
+    .info-separator {
+      border: none;
+      border-top: 1px solid $border-color;
+      margin: 18px 0;
+    }
+  }
+}
+
+// ============================================
+// نافذة المراجعات المنبثقة
+// ============================================
+.reviews-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+
+  .reviews-popup-content {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: $shadow-lg;
+    animation: slideUp 0.3s ease;
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 30px;
+      border-bottom: 1px solid $border-color;
+
+      h3 {
+        margin: 0;
+        font-size: 1.5em;
+        color: $text-dark;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        i {
+          color: $primary-color;
+        }
+      }
+
+      .close-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: $bg-light;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: $transition;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          font-size: 1.2em;
+          color: $text-medium;
+        }
+
+        &:hover {
+          background: $danger-color;
+
+          i {
+            color: white;
+          }
+        }
+      }
+    }
+
+    .reviews-body-scrollable {
+      flex: 1;
+      overflow-y: auto;
+      padding: 25px 30px;
+      
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $bg-light;
+        border-radius: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $border-color;
+        border-radius: 4px;
+
+        &:hover {
+          background: $text-light;
+        }
+      }
+
+      .review-item {
+        padding: 20px;
+        background: $bg-light;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        transition: $transition;
+
+        &:hover {
+          background: darken($bg-light, 2%);
+          box-shadow: $shadow-sm;
+        }
+
+        .review-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 12px;
+          gap: 15px;
+
+          .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .reviewer-avatar {
+              width: 45px;
+              height: 45px;
+              background: $primary-color;
+              color: white;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 700;
+              font-size: 1.2em;
+              flex-shrink: 0;
+            }
+
+            .reviewer-details {
+              display: flex;
+              flex-direction: column;
+              gap: 3px;
+
+              .reviewer-name {
+                font-weight: 700;
+                color: $text-dark;
+                font-size: 1em;
+              }
+
+              .review-date {
+                font-size: 0.85em;
+                color: $text-light;
+              }
+            }
+          }
+
+          .review-rating {
+            i {
+              font-size: 0.95em;
+              margin-right: 2px;
+
+              &.full {
+                color: #fbbf24;
+              }
+
+              &.half {
+                color: #fbbf24;
+                opacity: 0.7;
+              }
+
+              &.empty {
+                color: $border-color;
+              }
+            }
+          }
+        }
+
+        .review-text {
+          color: $text-medium;
+          line-height: 1.6;
+          margin: 0;
+          padding-left: 57px;
+        }
+      }
+
+      .no-reviews-message {
+        text-align: center;
+        padding: 60px 20px;
+        color: $text-light;
+
+        i {
+          font-size: 4em;
+          margin-bottom: 15px;
+          opacity: 0.5;
+        }
+
+        p {
+          font-size: 1.1em;
+          margin: 0;
+        }
+      }
+    }
+
+    .popup-separator {
+      border: none;
+      border-top: 1px solid $border-color;
+      margin: 0;
+    }
+
+    .add-review-section {
+      padding: 25px 30px;
+      background: $bg-light;
+      border-radius: 0 0 16px 16px;
+
+      h4 {
+        margin: 0 0 20px 0;
+        font-size: 1.2em;
+        color: $text-dark;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        i {
+          color: $primary-color;
+        }
+      }
+
+      .new-rating-selector {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+
+        label {
+          font-weight: 600;
+          color: $text-dark;
+          font-size: 0.95em;
+        }
+
+        .stars-container {
+          display: flex;
+          gap: 5px;
+        }
+
+        .rating-star-input {
+          cursor: pointer;
+          transition: $transition;
+
+          i {
+            font-size: 1.5em;
+            color: $border-color;
+            transition: $transition;
+          }
+
+          &:hover i,
+          &.selected i {
+            color: #fbbf24;
+            transform: scale(1.1);
+          }
+
+          &.selected i {
+            animation: starPop 0.3s ease;
+          }
+        }
+      }
+
+      .comment-input-wrapper {
+        position: relative;
+        margin-bottom: 20px;
+
+        textarea {
+          width: 100%;
+          padding: 15px;
+          border: 2px solid $border-color;
+          border-radius: 8px;
+          font-size: 0.95em;
+          font-family: inherit;
+          resize: vertical;
+          transition: $transition;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+          }
+
+          &::placeholder {
+            color: $text-light;
+          }
+        }
+
+        .char-count {
+          position: absolute;
+          bottom: 10px;
+          right: 15px;
+          font-size: 0.8em;
+          color: $text-light;
+          background: white;
+          padding: 2px 6px;
+          border-radius: 4px;
+        }
+      }
+
+      .submit-review-btn {
+        width: 100%;
+        background: $primary-color;
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 1em;
+        cursor: pointer;
+        transition: $transition;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        i {
+          font-size: 1em;
+        }
+
+        &:hover:not(:disabled) {
+          background: darken($primary-color, 10%);
+          transform: translateY(-2px);
+          box-shadow: $shadow-md;
+        }
+
+        &:disabled {
+          background: $border-color;
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// Animations
+// ============================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starPop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+// ============================================
+// Responsive Design
+// ============================================
+@media (max-width: 576px) {
+  .reviews-popup-overlay {
+    padding: 10px;
+
+    .reviews-popup-content {
+      max-height: 95vh;
+
+      .popup-header {
+        padding: 20px;
+
+        h3 {
+          font-size: 1.2em;
+        }
+      }
+
+      .reviews-body-scrollable {
+        padding: 20px;
+
+        .review-item {
+          padding: 15px;
+
+          .review-header {
+            flex-direction: column;
+            align-items: flex-start;
+
+            .review-rating {
+              margin-top: 5px;
+            }
+          }
+
+          .review-text {
+            padding-left: 0;
+            margin-top: 10px;
+          }
+        }
+      }
+
+      .add-review-section {
+        padding: 20px;
+
+        .new-rating-selector {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    }
+  }
+
+  .product-details {
+    .purchase-options {
+      flex-direction: column;
+      align-items: stretch;
+
+      .quantity-control {
+        justify-content: center;
+      }
+
+      .buy-now-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .action-btn-row {
+      .wishlist-btn {
+        width: 70px;
+      }
+    }
+  }
+}

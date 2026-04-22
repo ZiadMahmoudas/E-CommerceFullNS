@@ -1,0 +1,79 @@
+<section class="statistics-section">
+  <div class="statistics-grid">
+    
+    @for (stat of statistics; track stat.id) {
+      <div 
+        class="stat-card"
+        [class.active]="stat.id === activeCardId"
+        (click)="setActiveCard(stat.id)"
+        role="button"
+        tabindex="0"
+      >
+        <div class="icon-circle">
+          @switch (stat.iconClass) {
+            @case ('icon-users') {
+              <span class="stat-icon">👥</span>
+            }
+            @case ('icon-chart') {
+              <span class="stat-icon chart-icon">📈</span>
+            }
+            @case ('icon-checked-user') {
+              <span class="stat-icon">✔️</span>
+            }
+            @case ('icon-dollar') {
+              <span class="stat-icon">💲</span>
+            }
+          }
+        </div>
+        
+        <h3 class="stat-value">{{ stat.value }}</h3>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    }
+
+  </div>
+</section>
+
+<section class="about-page-team">
+  
+  <div class="team-members-grid">
+    @for (member of teamMembers; track member.name) {
+      <div class="member-card">
+        <div class="member-image-wrapper">
+          <img [src]="member.imagePath" [alt]="member.name" class="member-image" />
+        </div>
+        
+        <div class="member-info">
+          <h3 class="member-name">{{ member.name }}</h3>
+          <p class="member-title">{{ member.title }}</p>
+          
+          <div class="social-links">
+            <a [href]="member.social.twitter" aria-label="Twitter">
+              <span role="img" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></span>
+            </a>
+            <a [href]="member.social.instagram" aria-label="Instagram">
+              <span role="img" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+            </a>
+            <a [href]="member.social.linkedin" aria-label="LinkedIn">
+              <span role="img" aria-hidden="true"><i class="fa-brands fa-x-twitter"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service.title) {
+      <div class="service-item">
+        <div class="icon-circle">
+          <span class="service-icon">{{ service.icon }}</span>
+        </div>
+        
+        <h4 class="service-title">{{ service.title }}</h4>
+        <p class="service-description">{{ service.description }}</p>
+      </div>
+    }
+  </div>
+  
+</section>

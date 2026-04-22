@@ -1,0 +1,260 @@
+// الألوان والمتغيرات
+$primary-red: #e54c4c;
+$bg-light-grey: #f5f5f5;
+$bg-white: #fff;
+$text-dark: #333;
+$text-grey: #666;
+$icon-bg-default: #000;
+$icon-fg-default: #fff;
+$transition-speed: 0.3s;
+
+.statistics-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    font-family: Arial, sans-serif;
+}
+
+.statistics-grid {
+    display: grid;
+    // 4 أعمدة متساوية
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+    
+    // تصميم الاستجابة
+    @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    // التنسيق الافتراضي: خلفية بيضاء وخط أسود
+    background-color: $bg-white;
+    border: 1px solid $bg-light-grey;
+    border-radius: 4px;
+    padding: 30px 15px;
+    min-height: 180px;
+    cursor: pointer;
+    transition: all $transition-speed;
+
+    &:hover {
+        // تأثير تحويم بسيط
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    // -----------------
+    // دائرة الأيقونة
+    // -----------------
+    .icon-circle {
+        background-color: $icon-bg-default;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        transition: background-color $transition-speed;
+
+        .stat-icon {
+            font-size: 1.5rem;
+            color: $icon-fg-default;
+        }
+        .chart-icon {
+            font-size: 1.2rem; // تصغير أيقونة الرسم البياني قليلاً لتناسب الدائرة
+        }
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin: 0 0 5px 0;
+        transition: color $transition-speed;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: $text-grey;
+        margin: 0;
+        transition: color $transition-speed;
+    }
+
+    /* ------------------------------------- */
+    /* التنسيق النشط (عند الضغط - يحمر المربع) */
+    /* ------------------------------------- */
+    &.active {
+        background-color: $primary-red;
+        
+        .icon-circle {
+            background-color: $icon-fg-default; // دائرة الأيقونة تصبح بيضاء
+            .stat-icon {
+                color: $icon-bg-default; // الأيقونة تصبح سوداء
+            }
+        }
+        
+        .stat-value, .stat-label {
+            color: $icon-fg-default; // النص يصبح أبيض
+        }
+    }
+}
+
+// الألوان والمتغيرات
+$primary-red: #e54c4c;
+$text-dark: #333;
+$text-grey: #666;
+$bg-light-grey: #f5f5f5;
+$icon-bg: #000;
+$icon-fg: #fff;
+$transition-speed: 0.3s;
+
+.about-page-team {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 15px;
+    font-family: Arial, sans-serif;
+}
+
+// =====================================
+// 1. تنسيق الفريق
+// =====================================
+
+.team-members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 80px;
+
+    @media (max-width: 992px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.member-card {
+    .member-image-wrapper {
+        background-color: $bg-light-grey; // خلفية خفيفة خلف الصورة
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+    .member-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .member-info {
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: $text-dark;
+            margin: 0 0 5px 0;
+        }
+
+        .member-title {
+            font-size: 1rem;
+            color: $text-grey;
+            margin: 0 0 10px 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+
+            a {
+                text-decoration: none;
+                color: $text-dark;
+                font-size: 1.2rem;
+                transition: color $transition-speed;
+
+                &:hover {
+                    color: $primary-red;
+                }
+            }
+        }
+    }
+}
+
+// =====================================
+// 2. تنسيق الخدمات
+// =====================================
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding-top: 40px;
+    border-top: 1px solid $bg-light-grey;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .icon-circle {
+        // دائرة الأيقونة الرئيسية (الخلفية الداكنة)
+        background-color: $bg-light-grey; 
+        border: 1px solid rgba(0, 0, 0, 0.1); 
+        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        
+        // الدائرة الداخلية (اللون الأسود)
+        &::before {
+            content: '';
+            background-color: $icon-bg;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .service-icon {
+            // الأيقونة نفسها
+            font-size: 2rem;
+            color: $icon-fg; 
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .service-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin: 0 0 5px 0;
+    }
+
+    .service-description {
+        font-size: 0.9rem;
+        color: $text-grey;
+        margin: 0;
+    }
+}

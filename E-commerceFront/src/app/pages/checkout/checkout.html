@@ -1,0 +1,580 @@
+<!-- checkout.html -->
+<div class="checkout-page-container">
+    
+    <!-- ==================== LEFT SECTION: Billing & Payment ==================== -->
+    <div class="checkout-left">
+        
+        <!-- BILLING ADDRESS SECTION -->
+        <h2 class="section-title">Billing Address</h2>
+
+        <!-- Address Selection (if user has saved addresses) -->
+        @if (userAddresses.length > 0 && !showAddressForm) {
+            <div class="address-selection">
+                <h3 class="sub-title">Select an Address</h3>
+                <div class="address-list">
+                    @for (address of userAddresses; track address.id) {
+                        <div class="address-item" [class.selected]="selectedAddressId === address.id">
+                            <input 
+                                type="radio" 
+                                [id]="'address-' + address.id"
+                                name="selectedAddress" 
+                                [value]="address.id"
+                                [checked]="selectedAddressId === address.id"
+                                (change)="onAddressSelect(address.id)">
+                            <label [for]="'address-' + address.id" class="address-label">
+                                <strong>{{ address.firstName }} {{ address.lastName }}</strong>
+                                <span>{{ address.streetAddress }}</span>
+                                <span>{{ address.city }}, {{ address.country }} {{ address.zipCode }}</span>
+                                <span>{{ address.phoneNumber }}</span>
+                                @if (address.isDefault) {
+                                    <span class="default-badge">Default</span>
+                                }
+                            </label>
+                        </div>
+                    }
+                </div>
+                <button type="button" class="btn-add-new-address" (click)="onAddNewAddress()">
+                    + Add New Address
+                </button>
+            </div>
+        }
+
+        <!-- BILLING FORM -->
+        <form class="billing-form" 
+              (ngSubmit)="submitCheckout()" 
+              [class.hidden]="userAddresses.length > 0 && !showAddressForm && selectedAddressId">
+            
+            <!-- Save Address Options -->
+            @if (userAddresses.length > 0) {
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" [(ngModel)]="saveAddress" name="saveAddress">
+                        <span>Save this address for future orders</span>
+                    </label>
+                    @if (saveAddress) {
+                        <label class="checkbox-label">
+                            <input type="checkbox" [(ngModel)]="isDefaultAddress" name="isDefaultAddress">
+                            <span>Set as default address</span>
+                        </label>
+                    }
+                </div>
+            }
+
+            <!-- Name Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" 
+                           id="firstName" 
+                           [(ngModel)]="billingAddress.firstName" 
+                           name="firstName" 
+                           placeholder="Please enter your first name" 
+                           required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" 
+                           id="lastName" 
+                           [(ngModel)]="billingAddress.lastName" 
+                           name="lastName" 
+                           placeholder="Please enter your last name" 
+                           required>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" 
+                           id="email" 
+                           [(ngModel)]="billingAddress.email" 
+                           name="email" 
+                           placeholder="you@example.com" 
+                           required>
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+                    <input type="tel" 
+                           id="phoneNumber" 
+                           [(ngModel)]="billingAddress.phoneNumber" 
+                           name="phoneNumber" 
+                           placeholder="+1234567890" 
+                           required>
+                </div>
+            </div>
+
+            <!-- Street Address -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="streetAddress">Street Address <span class="required">*</span></label>
+                    <input type="text" 
+                           id="streetAddress" 
+                           [(ngModel)]="billingAddress.streetAddress" 
+                           name="streetAddress" 
+                           placeholder="1234 Main St" 
+                           required>
+                </div>
+            </div>
+
+            <!-- Apartment (Optional) -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label for="apartment">Apartment, Floor, Etc (Optional)</label>
+                    <input type="text" 
+                           id="apartment" 
+                           [(ngModel)]="billingAddress.apartment" 
+                           name="apartment" 
+                           placeholder="Apartment or suite">
+                </div>
+            </div>
+
+            <!-- City & Country -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">Town/City <span class="required">*</span></label>
+                    <input type="text" 
+                           id="city" 
+                           [(ngModel)]="billingAddress.city" 
+                           name="city" 
+                           placeholder="City" 
+                           required>
+                </div>
+<!-- في checkout.html - بدل من input text استخدم select -->
+<!-- في checkout.html -->
+<!-- ✅ FIXED: Country Select with Proper Codes -->
+<div class="form-group">
+    <label for="country" class="form-label">
+        <span class="label-text">Country</span>
+        <span class="required">*</span>
+    </label>
+    
+    <div class="country-select-wrapper">
+        <select 
+            id="country"
+            [(ngModel)]="billingAddress.country"
+            name="country"
+            class="country-select country-with-flags"
+            required>
+            
+            <option value="">🌍 Select your country</option>
+            
+            <!-- ✅ Use ONLY 2-letter ISO codes as values -->
+            <option value="EG">🇪🇬 Egypt - مصر</option>
+            <option value="SA">🇸🇦 Saudi Arabia - السعودية</option>
+            <option value="AE">🇦🇪 UAE - الإمارات</option>
+            <option value="QA">🇶🇦 Qatar - قطر</option>
+            <option value="KW">🇰🇼 Kuwait - الكويت</option>
+            <option value="BH">🇧🇭 Bahrain - البحرين</option>
+            <option value="OM">🇴🇲 Oman - عُمان</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="CA">🇨🇦 Canada</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="IT">🇮🇹 Italy</option>
+            <option value="ES">🇪🇸 Spain</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="IN">🇮🇳 India</option>
+            <option value="JP">🇯🇵 Japan</option>
+            <option value="CN">🇨🇳 China</option>
+        </select>
+        
+        <div class="select-arrow">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            </svg>
+        </div>
+    </div>
+</div>
+            </div>
+
+            <!-- ZIP Code -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="zipCode">ZIP/Postal Code <span class="required">*</span></label>
+                    <input type="text" 
+                           id="zipCode" 
+                           [(ngModel)]="billingAddress.zipCode" 
+                           name="zipCode" 
+                           placeholder="12345" 
+                           required>
+                </div>
+            </div>
+
+            <!-- ==================== PAYMENT SECTION ==================== -->
+            <h2 class="section-title payment-title">Payment</h2>
+            
+            <!-- Payment Method Selection -->
+            <div class="payment-options">
+                <div class="payment-method">
+                    <input type="radio" 
+                           id="creditCard" 
+                           name="paymentMethod" 
+                           value="creditCard" 
+                           [(ngModel)]="paymentInfo.paymentMethod"
+                           (change)="selectPaymentMethod('creditCard')">
+                    <label for="creditCard" class="radio-label">Credit Card</label>
+                </div>
+                
+                <div class="payment-method">
+                    <input type="radio" 
+                           id="debitCard" 
+                           name="paymentMethod" 
+                           value="debitCard" 
+                           [(ngModel)]="paymentInfo.paymentMethod"
+                           (change)="selectPaymentMethod('debitCard')">
+                    <label for="debitCard" class="radio-label">Debit Card</label>
+                </div>
+                
+                <div class="payment-method">
+                    <input type="radio" 
+                           id="paypal" 
+                           name="paymentMethod" 
+                           value="paypal" 
+                           [(ngModel)]="paymentInfo.paymentMethod"
+                           (change)="selectPaymentMethod('paypal')">
+                    <label for="paypal" class="radio-label">PayPal</label>
+                </div>
+                
+                <div class="payment-method">
+                    <input type="radio" 
+                           id="vodafoneCash" 
+                           name="paymentMethod" 
+                           value="vodafoneCash" 
+                           [(ngModel)]="paymentInfo.paymentMethod"
+                           (change)="selectPaymentMethod('vodafoneCash')">
+                    <label for="vodafoneCash" class="radio-label">Vodafone Cash 🇪🇬</label>
+                </div>
+                <!-- في payment-options بعد Vodafone Cash -->
+<div class="payment-method">
+    <input type="radio" 
+           id="googlePay" 
+           name="paymentMethod" 
+           value="googlePay" 
+           [(ngModel)]="paymentInfo.paymentMethod"
+           (change)="selectPaymentMethod('googlePay')">
+    <label for="googlePay" class="radio-label">
+        <img src="https://www.gstatic.com/images/branding/productlogos/googlepay/v2/logos/png/primary_pay_logo_black.png" 
+             alt="Google Pay" 
+             style="height: 24px; margin-left: 10px;">
+    </label>
+</div>
+
+
+            </div>
+
+            <!-- ==================== PAYMENT DETAILS ==================== -->
+            
+            <!-- CREDIT/DEBIT CARD DETAILS -->
+            @if (paymentInfo.paymentMethod === 'creditCard' || paymentInfo.paymentMethod === 'debitCard') {
+                <div class="card-details">
+                    <!-- Stripe Card Header -->
+                    <div class="stripe-card-header">
+                        <h3>💳 Card Payment</h3>
+                        <div class="payment-badges">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" 
+                                 alt="Visa" 
+                                 class="card-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" 
+                                 alt="Mastercard" 
+                                 class="card-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/601px-American_Express_logo_%282018%29.svg.png" 
+                                 alt="Amex" 
+                                 class="card-logo">
+                        </div>
+                    </div>
+                    
+                    <!-- Stripe Card Element -->
+                    <div class="stripe-element-container">
+                        <label>Card Information <span class="required">*</span></label>
+                        <div #cardElement class="stripe-card-element"></div>
+                        @if (!stripeLoaded) {
+                            <div class="loading-stripe">Loading payment form...</div>
+                        }
+                    </div>
+
+                    <!-- Cardholder Name -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="cardName">Name On Card <span class="required">*</span></label>
+                            <input type="text" 
+                                   id="cardName" 
+                                   [(ngModel)]="paymentInfo.cardName" 
+                                   name="cardName" 
+                                   placeholder="John Doe" 
+                                   required>
+                        </div>
+                    </div>
+
+                    <!-- Security Badge -->
+                    <div class="secure-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" fill="#48bb78"/>
+                            <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Secured by Stripe
+                    </div>
+                </div>
+            } 
+            <!-- في payment details section أضف Google Pay -->
+@else if (paymentInfo.paymentMethod === 'googlePay') {
+    <div class="googlepay-section">
+        <!-- Google Pay Header -->
+        <div class="googlepay-header">
+            <img src="https://www.gstatic.com/images/branding/productlogos/googlepay/v2/logos/png/primary_pay_logo_black.png" 
+                 alt="Google Pay" 
+                 style="height: 48px;">
+            <p class="googlepay-tagline">Fast, simple, and secure payments</p>
+        </div>
+        
+        <!-- Google Pay Button Container -->
+        <div #googlePayButton class="googlepay-button-container"></div>
+        
+        @if (!googlePayLoaded) {
+            <div class="loading-googlepay">Loading Google Pay...</div>
+        }
+        
+        <p class="googlepay-info">🔒 Your payment information is encrypted and secure</p>
+    </div>
+}
+            <!-- PAYPAL PAYMENT -->
+            @else if (paymentInfo.paymentMethod === 'paypal') {
+                <div class="paypal-section">
+                    <!-- PayPal Header -->
+                    <div class="paypal-header">
+                        <svg width="100" height="32" viewBox="0 0 100 32" fill="none">
+                            <path d="M12 8h8c3.3 0 6 2.7 6 6s-2.7 6-6 6h-4l-1 6h-4l3-18z" fill="#003087"/>
+                            <path d="M18 8h8c3.3 0 6 2.7 6 6s-2.7 6-6 6h-4l-1 6h-4l3-18z" fill="#009cde"/>
+                        </svg>
+                        <p class="paypal-tagline">The safer, easier way to pay</p>
+                    </div>
+                    
+                    <!-- PayPal Button Container -->
+                    <div #paypalButton class="paypal-button-container"></div>
+                    
+                    @if (!paypalLoaded) {
+                        <div class="loading-paypal">Loading PayPal...</div>
+                    }
+                    
+                    <p class="paypal-info">🔒 Your payment information is encrypted and secure</p>
+                </div>
+            } 
+            
+            <!-- VODAFONE CASH PAYMENT -->
+            @else if (paymentInfo.paymentMethod === 'vodafoneCash') {
+                <div class="vodafone-cash-section">
+                    
+                    <!-- Vodafone Cash - Initial Form -->
+                    @if (!showVodafoneOTP) {
+                        <!-- Vodafone Header -->
+                        <div class="vodafone-header">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="white">
+                                <circle cx="20" cy="20" r="18" fill="#e60000"/>
+                                <text x="20" y="26" text-anchor="middle" fill="white" font-size="20" font-weight="bold">V</text>
+                            </svg>
+                            <h3>Vodafone Cash</h3>
+                        </div>
+                        
+                        <!-- Vodafone Number Input -->
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="vodafoneNumber">Vodafone Cash Number <span class="required">*</span></label>
+                                <input type="tel" 
+                                       id="vodafoneNumber" 
+                                       [(ngModel)]="paymentInfo.vodafoneNumber" 
+                                       name="vodafoneNumber" 
+                                       placeholder="01xxxxxxxxx" 
+                                       maxlength="11"
+                                       required>
+                                <small class="field-hint">Enter your 11-digit Vodafone Cash wallet number</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Vodafone Information -->
+                        <div class="vodafone-info">
+                            <div class="info-item">
+                                <span class="icon">📱</span>
+                                <span>You will receive an OTP on your registered number</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">💰</span>
+                                <span>Amount to be paid: <strong>{{ total | number:'1.2-2' }} USD</strong></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">🔒</span>
+                                <span>Secure payment powered by Vodafone Egypt</span>
+                            </div>
+                        </div>
+                    } 
+                    
+                    <!-- Vodafone Cash - OTP Verification -->
+                    @else {
+                        <div class="otp-verification">
+                            <!-- OTP Header -->
+                            <div class="otp-header">
+                                <svg width="60" height="60" viewBox="0 0 60 60">
+                                    <circle cx="30" cy="30" r="28" fill="#e60000" opacity="0.1"/>
+                                    <circle cx="30" cy="30" r="22" fill="#e60000" opacity="0.2"/>
+                                    <circle cx="30" cy="30" r="16" fill="#e60000"/>
+                                    <path d="M30 22v8l5 3" stroke="white" stroke-width="2" fill="none"/>
+                                </svg>
+                                <h3>Enter OTP</h3>
+                                <p>We've sent a verification code to</p>
+                                <p class="phone-display">{{ paymentInfo.vodafoneNumber }}</p>
+                            </div>
+                            
+                            <!-- OTP Input -->
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="vodafoneOTP">Verification Code <span class="required">*</span></label>
+                                    <input type="text" 
+                                           id="vodafoneOTP" 
+                                           [(ngModel)]="paymentInfo.vodafoneOTP" 
+                                           name="vodafoneOTP" 
+                                           placeholder="000000" 
+                                           maxlength="6"
+                                           class="otp-input"
+                                           required>
+                                    <small class="field-hint">Enter the 6-digit code sent to your phone</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Resend OTP Button -->
+                            <button type="button" 
+                                    class="btn-resend-otp" 
+                                    (click)="showVodafoneOTP = false">
+                                🔄 Resend OTP
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+
+            <!-- Payment Error Message -->
+            @if (paymentError) {
+                <div class="payment-error-message">
+                    ❌ {{ paymentError }}
+                </div>
+            }
+
+            <!-- ==================== SUBMIT BUTTON ==================== -->
+            <button type="submit" 
+                    class="btn-continue-checkout" 
+                    [disabled]="!cartData || cartData.items.length === 0 || isProcessingPayment || (paymentInfo.paymentMethod === 'paypal' && !paypalLoaded)">
+                @if (isProcessingPayment) {
+                    <span class="spinner"></span> Processing Payment...
+                } @else if (showVodafoneOTP) {
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="white">
+                        <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm-2 15l-5-5 1.41-1.41L8 12.17l7.59-7.59L17 6l-9 9z"/>
+                    </svg>
+                    Verify OTP & Complete Payment
+                } @else {
+                    @if (paymentInfo.paymentMethod === 'paypal') {
+                        <span>Continue with PayPal</span>
+                    } @else {
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="white">
+                            <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm-2 15l-5-5 1.41-1.41L8 12.17l7.59-7.59L17 6l-9 9z"/>
+                        </svg>
+                        {{ (cartData && cartData.items.length > 0) ? 'Place Order - $' + (total | number:'1.2-2') : 'Cart is Empty' }}
+                    }
+                }
+            </button>
+
+            <!-- Back to Cart Link -->
+            <a (click)="goBackToCart()" class="back-to-cart">
+                ← Go back to cart
+            </a>
+        </form>
+    </div>
+
+    <!-- ==================== RIGHT SECTION: Cart Summary ==================== -->
+    <div class="checkout-right">
+        <h2 class="section-title cart-summary-title">Your Cart</h2>
+        
+        <!-- Cart Items -->
+        @if (cartData && cartData.items.length > 0) {
+            <div class="cart-summary-items">
+                @for (item of cartItems; track item.id) {
+                    <div class="summary-item">
+                        <img [src]="item.imageUrl" 
+                             [alt]="item.productName" 
+                             class="item-thumb" 
+                             (error)="item.imageUrl = 'assets/images/placeholder.jpg'">
+                        <div class="item-details">
+                            <span class="item-name">{{ item.productName }}</span>
+                            <div class="item-pricing">
+                                <span class="item-price">${{ item.price | number:'1.2-2' }} x {{ item.quantity }}</span>
+                                @if (item.oldPrice && item.oldPrice > item.price) {
+                                    <span class="item-old-price">${{ item.oldPrice | number:'1.2-2' }}</span>
+                                }
+                            </div>
+                            @if (item.discountPercentage > 0) {
+                                <span class="item-discount">Save {{ item.discountPercentage }}%</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Promo Code Section -->
+            <div class="promo-code-section">
+                <div class="promo-input-group">
+                    <input type="text" 
+                           [disabled]="isApplyingPromo"
+                           [(ngModel)]="promoCode" 
+                           placeholder="Enter promo code" 
+                           class="promo-input">
+                    <button type="button" 
+                            class="btn-apply-promo" 
+                            (click)="applyPromoCode(promoCode)"
+                            [disabled]="isApplyingPromo">
+                        {{ isApplyingPromo ? 'Applying...' : 'Apply' }}
+                    </button>
+                </div>
+                @if (promoMessage) {
+                    <div class="promo-{{promoMessageType}}">
+                        {{ promoMessage }}
+                    </div>
+                }
+            </div>
+
+            <!-- Summary Totals -->
+            <div class="summary-totals">
+                <div class="summary-line">
+                    <span>Subtotal ({{ getTotalQuantity() }} items)</span>
+                    <span class="value">${{ subtotal | number:'1.2-2' }}</span>
+                </div>
+                
+                @if (promoDiscount > 0) {
+                    <div class="summary-line promo-code">
+                        <span>Promo Code ({{ promoCode }})</span>
+                        <span class="value discount">-{{ promoDiscount }}%</span>
+                    </div>
+                }
+                
+                <div class="summary-line">
+                    <span>Shipping (USD)</span>
+                    <span class="value">${{ shippingCost | number:'1.2-2' }}</span>
+                </div>
+                
+                <div class="summary-line total-line">
+                    <span class="total-text">Total (USD)</span>
+                    <span class="total-value">${{ total | number:'1.2-2' }}</span>
+                </div>
+            </div>
+        } 
+        
+        <!-- Empty Cart Message -->
+        @else {
+            <div class="empty-cart-message">
+                <p>Your cart is empty</p>
+                <a routerLink="/products" class="continue-shopping">Continue Shopping</a>
+            </div>
+        }
+    </div>
+</div>

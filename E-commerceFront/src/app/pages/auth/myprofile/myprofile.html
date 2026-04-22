@@ -1,0 +1,111 @@
+<div class="account-page-container">
+    
+    <div class="account-content-wrapper">
+        
+        <div class="sidebar-menu">
+            <!-- Your existing sidebar menu -->
+        </div>
+
+        <div class="main-content profile-form-container">
+            <h2 class="section-heading">Edit Your Profile</h2>
+            
+            <form (ngSubmit)="saveProfileChanges()">
+                
+                <div class="form-row">
+                    <div class="form-group" style="width: 100%;">
+                        <label for="userName">Username</label>
+                        <input 
+                            type="text" 
+                            id="userName" 
+                            [(ngModel)]="profileData.userName" 
+                            name="userName" 
+                            required
+                            [disabled]="isLoadingProfile"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="width: 100%;">
+                        <label for="email">Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            [(ngModel)]="profileData.email" 
+                            name="email" 
+                            required
+                            [disabled]="isLoadingProfile"
+                        >
+                    </div>
+                </div>
+                
+                <h3 class="password-heading">Password Changes</h3>
+
+                <div class="form-group full-width">
+                    <label for="currentPassword">Current Password</label>
+                    <input 
+                        type="password" 
+                        id="currentPassword" 
+                        [(ngModel)]="passwordChange.currentPassword" 
+                        name="currentPassword" 
+                        placeholder="Current Password"
+                        [disabled]="isLoadingPassword"
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="newPassword">New Password</label>
+                    <input 
+                        type="password" 
+                        id="newPassword" 
+                        [(ngModel)]="passwordChange.newPassword" 
+                        name="newPassword" 
+                        placeholder="New Password"
+                        [disabled]="isLoadingPassword"
+                    >
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        [(ngModel)]="passwordChange.confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Confirm New Password"
+                        [disabled]="isLoadingPassword"
+                    >
+                </div>
+
+                <div class="action-buttons">
+                    <button 
+                        type="button" 
+                        class="btn-cancel" 
+                        (click)="cancelChanges()"
+                        [disabled]="isLoadingProfile || isLoadingPassword"
+                    >
+                        Cancel
+                    </button>
+                    
+                    <button 
+                        type="button" 
+                        class="btn-save" 
+                        (click)="savePasswordChanges()"
+                        [disabled]="isLoadingPassword || !passwordChange.currentPassword"
+                        *ngIf="passwordChange.currentPassword || passwordChange.newPassword"
+                    >
+                        {{ isLoadingPassword ? 'Changing Password...' : 'Change Password' }}
+                    </button>
+
+                    <button 
+                        type="submit" 
+                        class="btn-save"
+                        [disabled]="isLoadingProfile"
+                    >
+                        {{ isLoadingProfile ? 'Saving...' : 'Save Changes' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

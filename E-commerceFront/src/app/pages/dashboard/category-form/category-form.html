@@ -1,0 +1,85 @@
+ <div class="form-container">
+      <div class="form-header">
+        <h2>{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h2>
+        <button class="back-btn" (click)="goBack()">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="category-form">
+        <div class="form-section">
+          <h3>Category Information</h3>
+          
+          <div class="form-group">
+            <label>Category Name *</label>
+            <input 
+              type="text" 
+              formControlName="name" 
+              class="form-control"
+              placeholder="Enter category name (e.g., SmartPhones)"
+            >
+            <div class="error" *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+              Category name is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Icon Class *</label>
+            <input 
+              type="text" 
+              formControlName="iconClass" 
+              class="form-control"
+              placeholder="Enter FontAwesome icon class (e.g., fas fa-mobile-alt)"
+            >
+            <small class="form-hint">
+              Use FontAwesome icon classes. Example: fas fa-mobile-alt, fas fa-laptop, fas fa-headphones
+            </small>
+            <div class="error" *ngIf="categoryForm.get('iconClass')?.invalid && categoryForm.get('iconClass')?.touched">
+              Icon class is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea 
+              formControlName="description" 
+              class="form-control"
+              rows="4"
+              placeholder="Enter category description"
+            ></textarea>
+            <div class="error" *ngIf="categoryForm.get('description')?.invalid && categoryForm.get('description')?.touched">
+              Description is required
+            </div>
+          </div>
+
+          <div class="form-group" *ngIf="isEditMode">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="isActive">
+              <span>Active Category</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="icon-preview" *ngIf="categoryForm.get('iconClass')?.value">
+          <h4>Icon Preview:</h4>
+          <div class="preview-box">
+            <i [class]="categoryForm.get('iconClass')?.value"></i>
+            <span>{{ categoryForm.get('name')?.value || 'Category Name' }}</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="goBack()">
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="btn-primary"
+            [disabled]="categoryForm.invalid || isSubmitting"
+          >
+            <i class="fas fa-save"></i>
+            {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update Category' : 'Create Category') }}
+          </button>
+        </div>
+      </form>
+    </div>

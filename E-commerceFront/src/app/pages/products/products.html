@@ -1,0 +1,246 @@
+<div class="product-listing-container">
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="spinner">
+      <i class="fa fa-spinner fa-spin"></i>
+      <p>Loading products...</p>
+    </div>
+  </div>
+
+  <!-- Sidebar Filters -->
+  <aside class="sidebar-filters">
+    <!-- Category Filter -->
+    <div class="filter-section category-filter">
+      <h3>
+        <i class="fa fa-tags"></i>
+        Filter By Category
+      </h3>
+      <div class="checkbox-item" *ngFor="let cat of categories">
+        <input
+          type="checkbox"
+          [id]="'cat-' + cat.id"
+          [name]="cat.name"
+          [(ngModel)]="cat.checked"
+          (change)="onCategoryChange()"
+        />
+        <label [for]="'cat-' + cat.id">{{ cat.name }}</label>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Price Range Filter -->
+    <div class="filter-section price-range-filter">
+      <h3>
+        <i class="fa fa-dollar-sign"></i>
+        Price Range
+      </h3>
+      <div class="price-inputs">
+        <span class="min-price">${{ minPrice }}</span>
+        <span class="max-price">${{ maxPrice }}</span>
+      </div>
+
+      <ngx-slider
+        [(value)]="minPrice"
+        [(highValue)]="maxPrice"
+        [options]="priceOptions"
+        (userChangeEnd)="onPriceChange()"
+      >
+      </ngx-slider>
+    </div>
+
+    <hr />
+
+    <!-- Best Sellers Carousel -->
+    <section class="best-seller-section sidebar-carousel">
+      <h2>
+        <i class="fa fa-fire"></i>
+        Best Sellers
+      </h2>
+      <div class="carousel-wrapper" *ngIf="bestSellers.length > 0">
+        <owl-carousel-o [options]="carouselOptions">
+          <ng-template carouselSlide *ngFor="let product of bestSellers">
+            <div class="best-seller-card product-card">
+              <!-- Discount Badge -->
+              <div
+                class="discount-badge"
+                *ngIf="product.discountPercentage > 0"
+              >
+                -{{ product.discountPercentage }}%
+              </div>
+
+              <!-- Product Image -->
+              <div class="product-image">
+                <img
+                  [src]="getProductImage(product)"
+                  [alt]="product.name"
+                  (error)="handleImageError($event)"
+                />
+              </div>
+
+              <!-- Product Info -->
+              <div class="product-info">
+                <h4>{{ product.name }}</h4>
+
+                <!-- Price Section -->
+                <div class="price-section">
+                  <span class="current-price"
+                    >${{ getDiscountedPrice(product) | number : "1.2-2" }}</span
+                  >
+                  <span
+                    class="old-price"
+                    *ngIf="product.oldPrice && product.oldPrice > product.price"
+                  >
+                    ${{ product.oldPrice | number : "1.2-2" }}
+                  </span>
+                </div>
+
+                <!-- Rating -->
+                <div class="rating">
+                  <span
+                    *ngFor="let star of getRatingStars(product.rating)"
+                    [class]="star"
+                    >★</span
+                  >
+                  <span class="reviews-count"
+                    >({{ product.reviewsCount }})</span
+                  >
+                </div>
+
+                <!-- Add to Cart Button -->
+                <button class="add-to-cart-btn" (click)="addToCart(product)">
+                  <i class="fa fa-shopping-cart"></i>
+                  Add To Cart
+                </button>
+              </div>
+            </div>
+          </ng-template>
+        </owl-carousel-o>
+      </div>
+
+      <!-- No Best Sellers Message -->
+      <div class="no-products" *ngIf="!isLoading && bestSellers.length === 0">
+        <i class="fa fa-box-open"></i>
+        <p>No best sellers available</p>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Products Header -->
+    <div class="products-header">
+      <h1>Our Products</h1>
+      <p class="results-count">
+        <i class="fa fa-box"></i>
+        {{ filteredProducts.length }} products found
+      </p>
+    </div>
+
+    <!-- Products Toolbar -->
+    <div class="products-toolbar">
+      <h3>Filter & Sort</h3>
+
+      <div class="sort-dropdown">
+        <label for="sort-select">Sort By:</label>
+        <select id="sort-select" [(ngModel)]="sortBy" (change)="onSortChange()">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rating</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="product-grid-section">
+      <div class="product-grid">
+        <div class="product-card" *ngFor="let product of filteredProducts">
+          <!-- Discount Badge -->
+          <div class="discount-badge" *ngIf="product.discountPercentage > 0">
+            -{{ product.discountPercentage }}%
+          </div>
+
+          <!-- Action Buttons -->
+          <!-- في الـ product-card -->
+          <div class="product-actions">
+            <button
+              class="wishlist-btn"
+              [class.active]="isInWishlist(product.id)"
+              (click)="addToWishlist(product)"
+              title="Add to Wishlist"
+            >
+              <i class="fa fa-heart"></i>
+            </button>
+            <button
+              class="view-btn"
+              (click)="viewProduct(product)"
+              title="Quick View"
+            >
+              <i class="fa fa-eye"></i>
+            </button>
+          </div>
+
+          <!-- Product Image -->
+          <div class="product-image">
+            <img
+              [src]="getProductImage(product)"
+              [alt]="product.name"
+              (error)="handleImageError($event)"
+            />
+          </div>
+
+          <!-- Product Info -->
+          <div class="product-info">
+            <span class="category-badge">{{ product.categoryName }}</span>
+            <h4>{{ product.name }}</h4>
+
+            <!-- Rating -->
+            <div class="rating">
+              <span
+                *ngFor="let star of getRatingStars(product.rating)"
+                [class]="star"
+                >★</span
+              >
+              <span class="reviews-count">({{ product.reviewsCount }})</span>
+            </div>
+
+            <!-- Price Section -->
+            <div class="price-section">
+              <span class="current-price"
+                >${{ getDiscountedPrice(product) | number : "1.2-2" }}</span
+              >
+              <span
+                class="old-price"
+                *ngIf="product.oldPrice && product.oldPrice > product.price"
+              >
+                ${{ product.oldPrice | number : "1.2-2" }}
+              </span>
+            </div>
+
+            <!-- Add to Cart Button -->
+            <button class="add-to-cart-btn" (click)="addToCart(product)">
+              <i class="fa fa-shopping-cart"></i>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Products Found -->
+      <div
+        class="no-products"
+        *ngIf="!isLoading && filteredProducts.length === 0"
+      >
+        <i class="fa fa-box-open"></i>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters or search criteria</p>
+        <button class="clear-filters-btn" (click)="clearFilters()">
+          <i class="fa fa-times"></i>
+          Clear All Filters
+        </button>
+      </div>
+    </section>
+  </main>
+</div>

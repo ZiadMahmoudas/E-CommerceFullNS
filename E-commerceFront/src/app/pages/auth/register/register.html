@@ -1,0 +1,134 @@
+<div class="auth-page-wrapper">
+    <div class="register-container">
+        <h1 class="auth-title">Create Account</h1>
+
+        <div class="social-login-options">
+            <div id="google-signin-btn" style="display: flex; justify-content: center; margin-bottom: 15px;"></div>
+        </div>
+
+        <div class="separator-line">
+            <span class="text">- OR -</span>
+        </div>
+
+        <form (ngSubmit)="onCreateAccountSubmit()" class="register-form">
+            
+            <!-- Username Input -->
+            <div class="input-row">
+                <div class="input-group" style="width: 100%;" [class.error]="validation.userName.touched && !validation.userName.valid">
+                    <input 
+                        type="text" 
+                        placeholder="Username" 
+                        [(ngModel)]="registerData.userName" 
+                        name="userName" 
+                        required
+                        [disabled]="isLoading"
+                        (blur)="validateUserName()"
+                        (input)="validateUserName()"
+                        [class.invalid]="validation.userName.touched && !validation.userName.valid"
+                        [class.valid]="validation.userName.touched && validation.userName.valid"
+                    >
+                    <span *ngIf="validation.userName.touched && !validation.userName.valid" class="error-message">
+                        {{ validation.userName.message }}
+                    </span>
+                    <span *ngIf="validation.userName.touched && validation.userName.valid" class="success-icon">✓</span>
+                </div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="input-row">
+                <div class="input-group" style="width: 100%;" [class.error]="validation.email.touched && !validation.email.valid">
+                    <input 
+                        type="email" 
+                        placeholder="Email Address" 
+                        [(ngModel)]="registerData.email" 
+                        name="email" 
+                        required
+                        [disabled]="isLoading"
+                        (blur)="validateEmail()"
+                        (input)="validateEmail()"
+                        [class.invalid]="validation.email.touched && !validation.email.valid"
+                        [class.valid]="validation.email.touched && validation.email.valid"
+                    >
+                    <span *ngIf="validation.email.touched && !validation.email.valid" class="error-message">
+                        {{ validation.email.message }}
+                    </span>
+                    <span *ngIf="validation.email.touched && validation.email.valid" class="success-icon">✓</span>
+                </div>
+            </div>
+
+            <!-- Password Input -->
+            <div class="input-row">
+                <div class="input-group" [class.error]="validation.password.touched && !validation.password.valid">
+                    <input 
+                        type="password" 
+                        placeholder="Password" 
+                        [(ngModel)]="registerData.password" 
+                        name="password" 
+                        required
+                        [disabled]="isLoading"
+                        (blur)="validatePassword()"
+                        (input)="validatePassword()"
+                        [class.invalid]="validation.password.touched && !validation.password.valid"
+                        [class.valid]="validation.password.touched && validation.password.valid"
+                    >
+                    <span *ngIf="validation.password.touched && !validation.password.valid" class="error-message">
+                        {{ validation.password.message }}
+                    </span>
+                    <span *ngIf="validation.password.touched && validation.password.valid" class="success-icon">✓</span>
+                    
+                    <!-- Password Strength Indicator -->
+                    <div *ngIf="registerData.password && validation.password.touched" class="password-strength">
+                        <div class="strength-bar">
+                            <div 
+                                class="strength-fill" 
+                                [class.weak]="getPasswordStrength() === 'weak'"
+                                [class.medium]="getPasswordStrength() === 'medium'"
+                                [class.strong]="getPasswordStrength() === 'strong'"
+                            ></div>
+                        </div>
+                        <span class="strength-text">
+                            {{ getPasswordStrength() === 'weak' ? '⚠️ Weak' : getPasswordStrength() === 'medium' ? '⚡ Medium' : '✅ Strong' }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Confirm Password Input -->
+                <div class="input-group" [class.error]="validation.confirmPassword.touched && !validation.confirmPassword.valid">
+                    <input 
+                        type="password" 
+                        placeholder="Confirm Password" 
+                        [(ngModel)]="registerData.confirmPassword" 
+                        name="confirmPassword" 
+                        required
+                        [disabled]="isLoading"
+                        (blur)="validateConfirmPassword()"
+                        (input)="validateConfirmPassword()"
+                        [class.invalid]="validation.confirmPassword.touched && !validation.confirmPassword.valid"
+                        [class.valid]="validation.confirmPassword.touched && validation.confirmPassword.valid"
+                    >
+                    <span *ngIf="validation.confirmPassword.touched && !validation.confirmPassword.valid" class="error-message">
+                        {{ validation.confirmPassword.message }}
+                    </span>
+                    <span *ngIf="validation.confirmPassword.touched && validation.confirmPassword.valid" class="success-icon">✓</span>
+                </div>
+            </div>
+
+            <button 
+                type="submit" 
+                class="create-account-btn" 
+                [disabled]="isLoading"
+            >
+                <span *ngIf="!isLoading">Create Account</span>
+                <span *ngIf="isLoading">
+                    <i class="fas fa-spinner fa-spin"></i> Creating Account...
+                </span>
+            </button>
+            
+        </form>
+        
+        <div class="login-link-row">
+            Already Have An Account? 
+            <a routerLink="/login" class="login-link">Login</a>
+        </div>
+    </div>
+</div>

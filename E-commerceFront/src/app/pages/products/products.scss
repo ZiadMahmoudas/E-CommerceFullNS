@@ -1,0 +1,798 @@
+// ============================================
+// المتغيرات
+// ============================================
+$primary-color: #2563eb;
+$secondary-color: #1e40af;
+$danger-color: #ef4444;
+$success-color: #10b981;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$border-color: #e5e7eb;
+$bg-light: #f9fafb;
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+$transition: all 0.3s ease;
+
+// ============================================
+// الحاوية الرئيسية
+// ============================================
+.product-listing-container {
+  display: flex;
+  gap: 30px;
+  padding: 30px;
+  background-color: $bg-light;
+  min-height: 100vh;
+  position: relative;
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+  }
+}
+
+// ============================================
+// Loading Overlay
+// ============================================
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  .spinner {
+    text-align: center;
+    
+    i {
+      font-size: 3rem;
+      color: $primary-color;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      color: $text-dark;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+  }
+}
+
+// ============================================
+// الشريط الجانبي للفلاتر
+// ============================================
+.sidebar-filters {
+  flex: 0 0 320px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: $shadow-md;
+  padding: 0;
+  height: fit-content;
+  top: 20px;
+  overflow: hidden;
+
+  @media (max-width: 992px) {
+    flex: 1 1 auto;
+    position: relative;
+    top: 0;
+  }
+
+  hr {
+    margin: 0;
+    border: none;
+    border-top: 1px solid $border-color;
+  }
+
+  .filter-section {
+    padding: 25px;
+    border-bottom: 1px solid $border-color;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    h3 {
+      font-size: 1.1em;
+      color: $text-dark;
+      margin: 0 0 20px 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      i {
+        color: $primary-color;
+        font-size: 0.9em;
+      }
+    }
+  }
+
+  // فلتر الفئات
+  .category-filter {
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: $transition;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: $primary-color;
+        margin: 0;
+      }
+
+      label {
+        font-size: 0.95em;
+        cursor: pointer;
+        margin-left: 12px;
+        color: $text-dark;
+        font-weight: 500;
+        user-select: none;
+        flex: 1;
+      }
+    }
+  }
+
+  // فلتر السعر
+  .price-range-filter {
+    .price-inputs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+
+      span {
+        font-size: 1.1em;
+        font-weight: 700;
+        color: $primary-color;
+        background: #eff6ff;
+        padding: 8px 16px;
+        border-radius: 8px;
+      }
+    }
+    
+    ::ng-deep .ngx-slider {
+      margin: 10px 0 20px 0;
+
+      .ngx-slider-pointer {
+        width: 20px;
+        height: 20px;
+        top: -8px;
+        background-color: $primary-color;
+        border: 3px solid white;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        cursor: grab;
+        transition: $transition;
+
+        &:hover {
+          transform: scale(1.15);
+        }
+
+        &:active {
+          cursor: grabbing;
+        }
+
+        &::after {
+          display: none;
+        }
+      }
+      
+      .ngx-slider-bar {
+        background: #e5e7eb;
+        height: 6px;
+        border-radius: 3px;
+      }
+      
+      .ngx-slider-selection {
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+        border-radius: 3px;
+      }
+
+      .ngx-slider-bubble {
+        display: none;
+      }
+    }
+  }
+}
+
+// ============================================
+// قسم الأكثر مبيعاً
+// ============================================
+.best-seller-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 20px;
+
+  h2 {
+    color: white;
+    font-size: 1.3em;
+    text-align: center;
+    margin: 0 0 25px 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    i {
+      font-size: 1.1em;
+      animation: pulse 2s infinite;
+    }
+  }
+
+  .carousel-wrapper {
+    .best-seller-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 0 10px;
+      box-shadow: $shadow-lg;
+      transition: $transition;
+      position: relative;
+      overflow: hidden;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .discount-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: $danger-color;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85em;
+        box-shadow: $shadow-sm;
+        z-index: 10;
+      }
+
+      .product-image {
+        text-align: center;
+        padding: 20px 10px;
+        background: $bg-light;
+        border-radius: 8px;
+        margin-bottom: 15px;
+
+        img {
+          max-width: 100%;
+          height: 140px;
+          object-fit: contain;
+          transition: $transition;
+        }
+      }
+
+      &:hover .product-image img {
+        transform: scale(1.05);
+      }
+
+      .product-info {
+        text-align: center;
+
+        h4 {
+          font-size: 1em;
+          margin: 0 0 10px 0;
+          color: $text-dark;
+          font-weight: 600;
+          min-height: 45px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .rating {
+          margin: 10px 0;
+          font-size: 0.95em;
+
+          span {
+            &.full { color: #fbbf24; }
+            &.half { color: #fbbf24; opacity: 0.5; }
+            &.empty { color: #d1d5db; }
+            
+            &.reviews-count {
+              color: $text-light;
+              font-size: 0.9em;
+              margin-left: 6px;
+            }
+          }
+        }
+
+        .price-section {
+          margin: 12px 0;
+
+          .current-price {
+            font-size: 1.4em;
+            color: $primary-color;
+            font-weight: 700;
+            margin-right: 8px;
+          }
+
+          .old-price {
+            text-decoration: line-through;
+            color: $text-light;
+            font-size: 0.95em;
+          }
+        }
+
+        .add-to-cart-btn {
+          width: 100%;
+          background: $text-dark;
+          color: white;
+          border: none;
+          padding: 12px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 0.9em;
+          cursor: pointer;
+          transition: $transition;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+
+          i {
+            font-size: 0.95em;
+          }
+
+          &:hover {
+            background: $primary-color;
+            transform: translateY(-2px);
+            box-shadow: $shadow-md;
+          }
+        }
+      }
+    }
+  }
+
+  // تخصيص Owl Carousel Dots
+  ::ng-deep .owl-carousel {
+    .owl-dots {
+      margin-top: 25px;
+      text-align: center;
+
+      .owl-dot {
+        span {
+          width: 10px;
+          height: 10px;
+          margin: 0 5px;
+          background: rgba(255, 255, 255, 0.5);
+          border-radius: 50%;
+          display: inline-block;
+          transition: $transition;
+        }
+
+        &.active span {
+          background: white;
+          width: 30px;
+          border-radius: 5px;
+        }
+
+        &:hover span {
+          background: rgba(255, 255, 255, 0.8);
+        }
+      }
+    }
+  }
+
+  .no-products {
+    text-align: center;
+    color: white;
+    padding: 20px;
+
+    i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      opacity: 0.7;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+}
+
+// ============================================
+// المحتوى الرئيسي
+// ============================================
+.main-content {
+  flex: 1;
+
+  .products-header {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 16px;
+    box-shadow: $shadow-md;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: $text-dark;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .results-count {
+      color: $text-light;
+      font-size: 1.1em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+
+      i {
+        color: $primary-color;
+      }
+    }
+  }
+
+  .products-toolbar {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: $shadow-sm;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    h3 {
+      margin: 0;
+      color: $text-dark;
+      font-weight: 600;
+    }
+
+    .sort-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      label {
+        color: $text-dark;
+        font-weight: 500;
+      }
+
+      select {
+        padding: 8px 12px;
+        border: 1px solid $border-color;
+        border-radius: 6px;
+        background: white;
+        color: $text-dark;
+        font-size: 0.95em;
+        cursor: pointer;
+        transition: $transition;
+
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// شبكة المنتجات
+// ============================================
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+
+  @media (max-width: 1400px) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================
+// بطاقة المنتج
+// ============================================
+.product-card {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: $shadow-sm;
+  transition: $transition;
+  overflow: hidden;
+  border: 1px solid $border-color;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-lg;
+    border-color: $primary-color;
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: $danger-color;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85em;
+    box-shadow: $shadow-sm;
+    z-index: 10;
+  }
+
+  .product-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+
+    button {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      box-shadow: $shadow-sm;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: $transition;
+      opacity: 0;
+      transform: translateX(20px);
+
+      i {
+        font-size: 1.1em;
+        color: $text-dark;
+      }
+
+      &:hover {
+        background: $primary-color;
+        
+        i {
+          color: white;
+        }
+      }
+
+      &.wishlist-btn:hover {
+        background: $danger-color;
+      }
+    }
+  }
+
+  &:hover .product-actions button {
+    opacity: 1;
+    transform: translateX(0);
+
+    &:nth-child(1) {
+      transition-delay: 0.05s;
+    }
+    &:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+  }
+
+  .product-image {
+    text-align: center;
+    padding: 30px 20px;
+    background: $bg-light;
+    border-radius: 12px;
+    margin-bottom: 20px;
+
+    img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      transition: $transition;
+    }
+  }
+
+  &:hover .product-image img {
+    transform: scale(1.08);
+  }
+
+  .product-info {
+    .category-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: $primary-color;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h4 {
+      font-size: 1.1em;
+      margin: 10px 0;
+      color: $text-dark;
+      font-weight: 600;
+      min-height: 50px;
+      line-height: 1.4;
+    }
+
+    .rating {
+      margin: 12px 0;
+      font-size: 1em;
+
+      span {
+        &.full { color: #fbbf24; }
+        &.half { color: #fbbf24; opacity: 0.5; }
+        &.empty { color: #d1d5db; }
+        
+        &.reviews-count {
+          color: $text-light;
+          font-size: 0.9em;
+          margin-left: 6px;
+        }
+      }
+    }
+
+    .price-section {
+      margin: 15px 0;
+
+      .current-price {
+        font-size: 1.5em;
+        color: $primary-color;
+        font-weight: 700;
+        margin-right: 10px;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: $text-light;
+        font-size: 1em;
+      }
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background: $text-dark;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: $transition;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+
+      i {
+        font-size: 1em;
+      }
+
+      &:hover {
+        background: $primary-color;
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// ============================================
+// No Products State
+// ============================================
+.no-products {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: $shadow-sm;
+  grid-column: 1 / -1;
+
+  i {
+    font-size: 4rem;
+    color: $text-light;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    color: $text-dark;
+    margin: 0 0 10px 0;
+    font-size: 1.5em;
+  }
+
+  p {
+    color: $text-light;
+    margin: 0 0 25px 0;
+    font-size: 1.1em;
+  }
+
+  .clear-filters-btn {
+    background: $primary-color;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      background: $secondary-color;
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+  }
+}
+
+// ============================================
+// Animations
+// ============================================
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+// ============================================
+// Utility Classes
+// ============================================
+img {
+  width: 100% !important;
+  height: auto;
+}
+
+.fas, .far {
+  font-family: "Font Awesome 6 Free" !important;
+}

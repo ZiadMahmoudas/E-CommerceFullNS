@@ -1,0 +1,203 @@
+<!-- login.html - FIXED VERSION -->
+<div class="auth-page-wrapper">
+    
+    <div class="login-container">
+        
+        <h1 class="auth-title">
+            Login To <span class="brand-name">Excluxive</span>
+        </h1>
+
+        <form (ngSubmit)="onLoginSubmit()" class="login-form" #loginForm="ngForm">
+            
+            <div class="input-group">
+                <input 
+                    type="email" 
+                    placeholder="Email Address" 
+                    [(ngModel)]="loginData.email" 
+                    name="email" 
+                    required
+                    [disabled]="isLoading"
+                    autocomplete="email"
+                    class="form-input"
+                >
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    placeholder="Password" 
+                    [(ngModel)]="loginData.password" 
+                    name="password" 
+                    required
+                    [disabled]="isLoading"
+                    autocomplete="current-password"
+                    class="form-input"
+                >
+            </div>
+            
+            <div class="forgot-password-link">
+                <a href="javascript:void(0)" (click)="openForgotPasswordPopup()" class="link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn" [disabled]="isLoading || !loginData.email || !loginData.password">
+                <span *ngIf="!isLoading">Login</span>
+                <span *ngIf="isLoading" class="loading-text">
+                    <i class="fas fa-spinner fa-spin"></i> Logging in...
+                </span>
+            </button>
+            
+        </form>
+        
+        <div class="register-link-row">
+            Don't Have An Account? 
+            <a routerLink="/register" class="register-link">Register</a>
+        </div>
+    </div>
+    
+    <!-- ✅ Forgot Password Popup - FIXED -->
+    <div class="popup-overlay" *ngIf="isPopupOpen" (click)="closePopup()">
+        <div class="password-reset-popup" (click)="$event.stopPropagation()">
+            
+            <div class="popup-header">
+                <h3 class="popup-title">
+                    <span *ngIf="step === 1">🔐 Reset Password</span>
+                    <span *ngIf="step === 2">📧 Verify OTP</span>
+                    <span *ngIf="step === 3">🔑 Set New Password</span>
+                </h3>
+                <button class="close-btn" (click)="closePopup()" type="button">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- ✅ Step 1: Enter Email -->
+            <div *ngIf="step === 1" class="step-content">
+                <p class="step-description">Enter your email address to receive a 6-digit OTP code.</p>
+                
+                <div class="input-group">
+                    <input 
+                        type="email" 
+                        placeholder="Email Address" 
+                        [(ngModel)]="resetEmail" 
+                        name="resetEmail" 
+                        required
+                        [disabled]="isLoading"
+                        autocomplete="email"
+                        (keyup.enter)="submitEmailForReset()"
+                        class="form-input"
+                    >
+                </div>
+
+                <button 
+                    class="login-btn full-width" 
+                    (click)="submitEmailForReset()" 
+                    [disabled]="!resetEmail || isLoading"
+                    type="button"
+                >
+                    <span *ngIf="!isLoading">Send OTP Code</span>
+                    <span *ngIf="isLoading" class="loading-text">
+                        <i class="fas fa-spinner fa-spin"></i> Sending...
+                    </span>
+                </button>
+            </div>
+
+            <!-- ✅ Step 2: Verify OTP -->
+            <div *ngIf="step === 2" class="step-content">
+                <p class="step-description">Enter the 6-digit OTP code sent to <strong>{{ resetEmail }}</strong></p>
+                
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        placeholder="000000" 
+                        [(ngModel)]="otpCode" 
+                        name="otpCode" 
+                        maxlength="6"
+                        required
+                        [disabled]="isLoading"
+                        pattern="[0-9]{6}"
+                        (keyup.enter)="verifyOtp()"
+                        class="otp-input"
+                    >
+                </div>
+
+                <button 
+                    class="login-btn full-width" 
+                    (click)="verifyOtp()" 
+                    [disabled]="otpCode.length !== 6 || isLoading"
+                    type="button"
+                >
+                    <span *ngIf="!isLoading">Verify OTP</span>
+                    <span *ngIf="isLoading" class="loading-text">
+                        <i class="fas fa-spinner fa-spin"></i> Verifying...
+                    </span>
+                </button>
+
+                <div class="step-actions">
+                    <a href="javascript:void(0)" (click)="goToPreviousStep()" class="action-link">
+                        ← Change Email
+                    </a>
+                    <a href="javascript:void(0)" (click)="resendOtp()" class="action-link primary" [class.disabled]="isLoading">
+                        Resend OTP
+                    </a>
+                </div>
+            </div>
+
+            <!-- ✅ Step 3: Set New Password -->
+            <div *ngIf="step === 3" class="step-content">
+                <p class="step-description">Please set your new password.</p>
+                
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        placeholder="New Password (min 6 characters)" 
+                        [(ngModel)]="newPassword.password" 
+                        name="newPassword" 
+                        required
+                        [disabled]="isLoading"
+                        autocomplete="new-password"
+                        class="form-input"
+                    >
+                </div>
+                
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        placeholder="Confirm New Password" 
+                        [(ngModel)]="newPassword.confirmPassword" 
+                        name="confirmPassword" 
+                        required
+                        [disabled]="isLoading"
+                        autocomplete="new-password"
+                        (keyup.enter)="submitNewPassword()"
+                        class="form-input"
+                    >
+                </div>
+                
+                <!-- ✅ Password strength indicator -->
+                <div *ngIf="newPassword.password" class="password-strength">
+                    <!-- <small [class]="getPasswordStrengthClass()">
+                        {{ getPasswordStrengthText() }}
+                    </small> -->
+                </div>
+                
+                <button 
+                    class="login-btn full-width" 
+                    (click)="submitNewPassword()"
+                    [disabled]="!newPassword.password || newPassword.password !== newPassword.confirmPassword || isLoading"
+                    type="button"
+                >
+                    <span *ngIf="!isLoading">Change Password</span>
+                    <span *ngIf="isLoading" class="loading-text">
+                        <i class="fas fa-spinner fa-spin"></i> Changing...
+                    </span>
+                </button>
+
+                <div class="step-actions center">
+                    <a href="javascript:void(0)" (click)="goToPreviousStep()" class="action-link">
+                        ← Back to OTP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

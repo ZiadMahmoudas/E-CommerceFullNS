@@ -1,0 +1,51 @@
+<!-- wishlist/wishlist.html -->
+<div class="wishlist-page-container">
+    
+    <div class="header-actions">
+        <h2 class="section-heading">Wishlist ({{ wishlistData?.count || 0 }})</h2>
+        
+        <button 
+            class="btn-move-all" 
+            (click)="moveAllToCart()"
+            [disabled]="!wishlistData || wishlistData.count === 0"
+        >
+            Move All To Bag
+        </button>
+    </div>
+
+    <div class="product-grid" *ngIf="!isLoading">
+        @if (wishlistData && wishlistData.items.length > 0) {
+            @for (item of wishlistData.items; track item.id) {
+                <div class="product-card">
+                    <div class="card-action-icons">
+                        <span class="icon-delete" (click)="removeItem(item.productId)">🗑</span>
+                        <span class="icon-view" [routerLink]="['/product-view', item.productId]">👁</span>
+                    </div>
+
+                    <div class="product-image-wrapper">
+                        @if (item.discountPercentage > 0) {
+                            <span class="discount-tag">-{{ item.discountPercentage }}%</span>
+                        }
+                        <img [src]="item.imageUrl" [alt]="item.productName" class="product-image">
+                    </div>
+                    
+                    <h3 class="product-name">{{ item.productName }}</h3>
+                    <div class="product-prices">
+                        <span class="current-price">${{ item.price | number:'1.2-2' }}</span>
+                        @if (item.oldPrice) {
+                            <span class="old-price">${{ item.oldPrice | number:'1.2-2' }}</span>
+                        }
+                    </div>
+                    
+                    <button class="btn-add-to-cart" (click)="addToCart(item.productId)">
+                        <i class="fas fa-shopping-cart"></i> Add To Cart
+                    </button>
+                </div>
+            }
+        } @else {
+            <div class="empty-wishlist-message">Your Wishlist is currently empty.</div>
+        }
+    </div>
+
+    <div *ngIf="isLoading" class="loading-spinner">Loading...</div>
+</div>

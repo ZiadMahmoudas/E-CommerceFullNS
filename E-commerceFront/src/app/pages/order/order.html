@@ -1,0 +1,152 @@
+<div class="account-page-container">
+    
+    <div class="header-section">
+        <div class="breadcrumb">
+            <a routerLink="/Home">Home</a> / My Orders
+        </div>
+        <div class="welcome-message">
+            Welcome! <span class="user-name-highlight">{{ userName }}</span>
+        </div>
+    </div>
+
+    <div class="account-content-wrapper">
+        
+        <div class="sidebar-menu">
+            <h3 class="category-title">Manage My Account</h3>
+            @for (item of sidebarItems; track item.label) {
+                <a [routerLink]="item.link" class="sidebar-item">{{ item.label }}</a>
+            }
+        </div>
+
+        <div class="main-content">
+            <h2 class="section-heading">My Orders</h2>
+            
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" *ngIf="isLoading">
+                <i class="fa fa-spinner fa-spin"></i> Loading orders...
+            </div>
+
+            <!-- Orders List -->
+            <div class="orders-list" *ngIf="!isLoading">
+                @for (order of userOrders; track order.id) {
+                    <div class="order-card">
+                        
+                        <!-- Order Header -->
+                        <div class="order-header">
+                            <div class="order-number">
+                                <i class="fa fa-receipt"></i>
+                                Order #{{ order.orderNumber }}
+                            </div>
+                            <span class="status-badge" [ngClass]="getStatusBadgeClass(order.status)">
+                                {{ order.status }}
+                            </span>
+                        </div>
+
+                        <!-- Order Body -->
+                        <div class="order-body">
+                            
+                            <!-- Left Side: Product Info -->
+                            <div class="order-details-left">
+                                <div class="product-preview">
+                                    <img 
+                                        [src]="getFirstProductImage(order)" 
+                                        alt="Product" 
+                                        class="product-thumb">
+                                    <div class="product-info">
+                                        <p class="product-name">{{ getProductsSummary(order) }}</p>
+                                        <p class="items-count">{{ order.items.length }} item(s)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Side: Order Info -->
+                            <div class="order-details-right">
+                                
+                                <div class="order-info-grid">
+                                    <div class="info-item">
+                                        <span class="label">
+                                            <i class="fa fa-calendar"></i> Order Date:
+                                        </span>
+                                        <span class="value">{{ formatDate(order.orderDate) }}</span>
+                                    </div>
+                                    
+                                    <div class="info-item">
+                                        <span class="label">
+                                            <i class="fa fa-truck"></i> Delivery:
+                                        </span>
+                                        <span class="value">{{ getExpectedDeliveryDate(order) }}</span>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span class="label">
+                                            <i class="fa fa-dollar-sign"></i> Total:
+                                        </span>
+                                        <span class="value price">${{ order.totalAmount | number:'1.2-2' }}</span>
+                                    </div>
+
+                                    <div class="info-item" *ngIf="order.trackingNumber">
+                                        <span class="label">
+                                            <i class="fa fa-map-marker-alt"></i> Tracking:
+                                        </span>
+                                        <span class="value">{{ order.trackingNumber }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Order Status Progress -->
+                                <div class="order-status-progress">
+                                    <div class="status-step" [class.active]="order.status !== 'Cancelled'">
+                                        <span 
+                                            class="dot" 
+                                            [style.background-color]="getStatusColor('Processing', order)">
+                                        </span>
+                                        <span class="step-label">Processing</span>
+                                    </div>
+
+                                    <div class="progress-line" [class.active]="['Shipped', 'Delivered'].includes(order.status)"></div>
+
+                                    <div class="status-step" [class.active]="['Shipped', 'Delivered'].includes(order.status)">
+                                        <span 
+                                            class="dot" 
+                                            [style.background-color]="getStatusColor('Shipped', order)">
+                                        </span>
+                                        <span class="step-label">Shipped</span>
+                                    </div>
+
+                                    <div class="progress-line" [class.active]="order.status === 'Delivered'"></div>
+
+                                    <div class="status-step" [class.active]="order.status === 'Delivered'">
+                                        <span 
+                                            class="dot" 
+                                            [style.background-color]="getStatusColor('Delivered', order)">
+                                        </span>
+                                        <span class="step-label">Delivered</span>
+                                    </div>
+                                </div>
+
+                                <!-- Order Actions -->
+                                <div class="order-actions">
+                                    
+                                    <button 
+                                        class="btn-cancel" 
+                                        (click)="cancelOrder(order.id)"
+                                        *ngIf="['Pending', 'Processing'].includes(order.status)">
+                                        <i class="fa fa-times"></i> Cancel Order
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                } @empty {
+                    <div class="no-orders-message">
+                        <i class="fa fa-box-open"></i>
+                        <h3>No Orders Yet</h3>
+                        <p>You haven't placed any orders yet.</p>
+                        <button class="btn-shop-now" routerLink="/products">
+                            <i class="fa fa-shopping-bag"></i> Start Shopping
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

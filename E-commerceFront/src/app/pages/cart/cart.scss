@@ -1,0 +1,379 @@
+// الألوان والمتغيرات
+$primary-red: #e54c4c;
+$primary-green: #008000; // لون زر الدفع
+$text-dark: #333;
+$text-grey: #666;
+$border-color: #ddd;
+$bg-light: #f8f8f8;
+
+.cart-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    font-family: Arial, sans-serif;
+}
+
+.breadcrumb {
+    color: $text-grey;
+    margin-bottom: 30px;
+}
+
+.cart-content-wrapper {
+    display: flex;
+    gap: 30px;
+
+    @media (max-width: 992px) {
+        flex-direction: column;
+    }
+}
+
+/* ----------------------------------------------------
+ * PRODUCTS TABLE SECTION
+ * ---------------------------------------------------- */
+.products-section {
+    flex-basis: 65%;
+    flex-grow: 1;
+    
+    .cart-table-header {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid $border-color;
+        font-weight: bold;
+        color: $text-dark;
+    }
+
+    .cart-item-row {
+        display: flex;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid $bg-light;
+    }
+    
+    // تعريف أعمدة الجدول
+    .col-product { flex: 4; display: flex; align-items: center; }
+    .col-price { flex: 1.5; }
+    .col-quantity { flex: 1.5; }
+    .col-subtotal { flex: 1.5; display: flex; justify-content: space-between; align-items: center; }
+    
+    .product-thumb {
+        width: 50px;
+        height: 50px;
+        margin-right: 15px;
+        object-fit: contain;
+        background-color: $bg-light;
+        border-radius: 4px;
+    }
+
+    .product-name {
+        font-size: 1rem;
+    }
+
+    .quantity-input {
+        width: 60px;
+        padding: 8px;
+        border: 1px solid $border-color;
+        border-radius: 4px;
+        text-align: center;
+    }
+    
+    .remove-item {
+        margin-left: 10px;
+        cursor: pointer;
+        color: $text-grey;
+        font-weight: bold;
+        transition: color 0.2s;
+        &:hover {
+            color: $primary-red;
+        }
+    }
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    
+    .btn-secondary {
+        background-color: white;
+        color: $text-dark;
+        border: 1px solid $border-color;
+        padding: 12px 25px;
+        cursor: pointer;
+        transition: all 0.2s;
+        &:hover {
+            background-color: $bg-light;
+        }
+    }
+    
+    .btn-clear {
+        background-color: $primary-red;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        &:hover {
+            background-color: darken($primary-red, 10%);
+        }
+    }
+}
+
+
+/* ----------------------------------------------------
+ * SUMMARY SECTION (CART TOTAL)
+ * ---------------------------------------------------- */
+.summary-section {
+    flex-basis: 35%;
+    min-width: 300px;
+    
+    .coupon-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        
+        input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid $border-color;
+            border-radius: 4px;
+        }
+        
+        .btn-coupon {
+            background-color: white;
+            color: $text-dark;
+            border: 1px solid $border-color;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 4px;
+            &:hover {
+                background-color: $bg-light;
+            }
+        }
+    }
+
+    .cart-total-box {
+        border: 1px solid $border-color;
+        border-radius: 4px;
+        padding: 20px;
+        
+        .title {
+            margin-top: 0;
+            border-bottom: 1px solid $border-color;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            
+            &.shipping-line {
+                border-bottom: 1px solid $border-color;
+                margin-bottom: 15px;
+            }
+            
+            &.total-line {
+                .total-text {
+                    font-weight: bold;
+                    font-size: 1.1rem;
+                }
+                .total-value {
+                    font-weight: bold;
+                    font-size: 1.1rem;
+                    color: $text-dark;
+                }
+            }
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            background-color: $primary-green;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.2s;
+            &:hover {
+                background-color: darken($primary-green, 10%);
+            }
+        }
+    }
+}
+
+// cart/cart.scss - ADD COUPON STYLES
+.coupon-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  .coupon-input-group {
+    display: flex;
+    gap: 10px;
+
+    .coupon-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #4CAF50;
+      }
+
+      &:disabled {
+        background: #f5f5f5;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-coupon {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      i {
+        margin-right: 6px;
+      }
+    }
+
+    .btn-remove-coupon {
+      padding: 12px 20px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #cc0000;
+        transform: translateY(-2px);
+      }
+
+      i {
+        margin-right: 6px;
+      }
+    }
+  }
+
+  .coupon-success {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-left: 4px solid #667eea;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideDown 0.4s ease;
+
+    i {
+      color: #667eea;
+      font-size: 18px;
+    }
+
+    span {
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+    }
+  }
+}
+
+.cart-total-box {
+  .discount-line {
+    color: #667eea;
+    font-weight: 600;
+
+    .discount-value {
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    i {
+      margin-right: 6px;
+    }
+  }
+
+  .free-shipping {
+    color: #4CAF50;
+    font-weight: 700;
+
+    i {
+      margin-right: 6px;
+    }
+  }
+
+  .savings-info {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #4CAF5015 0%, #8BC34A15 100%);
+    border-radius: 6px;
+    text-align: center;
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 14px;
+    animation: pulse 2s infinite;
+
+    i {
+      margin-right: 8px;
+      font-size: 16px;
+    }
+  }
+}
+
+.btn-checkout {
+  i {
+    margin-right: 8px;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}

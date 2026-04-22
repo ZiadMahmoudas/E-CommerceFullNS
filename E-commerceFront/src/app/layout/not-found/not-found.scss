@@ -1,0 +1,56 @@
+/* Define primary colors */
+$primary-red: #e54747;
+$text-dark: #333;
+$text-gray: #555;
+
+.not-found-container {
+    /* Full viewport height to center content vertically */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: white; /* Ensure clean white background */
+    font-family: Arial, sans-serif; 
+}
+
+.content-wrapper {
+    padding: 20px;
+}
+
+.error-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 20px;
+
+    /* Responsive adjustment */
+    @media (max-width: 600px) {
+        font-size: 2.5rem;
+    }
+}
+
+.error-description {
+    font-size: 1rem;
+    color: $text-gray;
+    margin-bottom: 40px;
+}
+
+.home-button {
+    /* Styling consistent with 'View All' buttons */
+    display: inline-block;
+    background-color: $primary-red;
+    color: white;
+    text-decoration: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+    
+    &:hover {
+        background-color: darken($primary-red, 10%);
+    }
+}

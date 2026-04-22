@@ -1,0 +1,382 @@
+<div class="category-banner-section">
+  <div class="container">
+    <div class="content-wrapper">
+      <!-- Dynamic Categories Sidebar -->
+      <aside
+        class="categories-sidebar"
+        [class.mobile-open]="isSidebarOpen"
+        tabindex="0"
+      >
+        <div class="sidebar-header">
+          <h3>Browse Categories</h3>
+          <button
+            class="close-sidebar-btn"
+            (click)="toggleSidebar()"
+            aria-label="Close categories menu"
+          >
+            ✖
+          </button>
+        </div>
+
+        <ul class="category-list">
+          <!-- DYNAMIC CATEGORIES FROM DATABASE -->
+          <li *ngFor="let category of categories; trackBy: trackByCategoryId">
+            <a [routerLink]="['/' + category.name]">
+              <i [class]="category.iconClass"></i>
+              {{ category.name }}
+            </a>
+          </li>
+
+          <!-- Loading State -->
+          <li *ngIf="categories.length === 0 && !isLoading">
+            <span class="no-categories">No categories available</span>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="banner-slider-container">
+        <owl-carousel-o [options]="customOptions" class="main-banner-owl">
+          <ng-template carouselSlide>
+            <div class="banner-slide banner-slide-1">
+              <div class="banner-text">
+                <p class="logo-icon">
+                  <img src="images/Hero2.webp" alt="Apple" /> iPhone 14 Series
+                </p>
+                <h1>Up to 10% Off Voucher</h1>
+                <a href="#" class="shop-now-link"
+                  >Shop Now
+                  <span role="img" aria-label="arrow">→</span>
+                </a>
+              </div>
+              <div class="banner-image">
+                <img
+                  src="images/Hero3.webp"
+                  alt="iPhone 14 Pro Max"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template carouselSlide>
+            <div class="banner-slide banner-slide-2">
+              <div class="banner-text">
+                <p class="logo-icon">✨ Limited Time Offer</p>
+                <h1>الحق عروض نهاية الأسبوع! خصم يصل إلى 60%</h1>
+                <a href="#" class="shop-now-link"
+                  >تسوّق الآن
+                  <span role="img" aria-label="arrow">→</span>
+                </a>
+              </div>
+              <div class="banner-image">
+                <img
+                  src="images/Hero1.webp"
+                  alt="Flash Sale Items"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template carouselSlide>
+            <div class="banner-slide banner-slide-3">
+              <div class="banner-text">
+                <p class="logo-icon">☀️ Summer Vibes</p>
+                <h1>جديد الملابس الصيفية الأنيقة وصول!</h1>
+                <a href="#" class="shop-now-link"
+                  >اكتشف المجموعة
+                  <span role="img" aria-label="arrow">→</span>
+                </a>
+              </div>
+              <div class="banner-image">
+                <img
+                  src="images/Hero2.webp"
+                  alt="Summer Clothes"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </ng-template>
+        </owl-carousel-o>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="mobile-overlay"
+  [class.open]="isSidebarOpen"
+  (click)="toggleSidebar()"
+></div>
+
+<button
+  class="mobile-sidebar-toggle"
+  (click)="toggleSidebar()"
+  aria-label="Toggle categories menu"
+>
+  ☰ Categories
+</button>
+
+<!-- Flash Sales Section - WITH CART & WISHLIST -->
+<section class="flash-sales-section">
+  <div class="header-bar">
+    <div class="today-tag">Today's</div>
+    <h2 class="title">Flash Sales</h2>
+    <a routerLink="/Products" class="view-all-btn">View All</a>
+  </div>
+
+  <div class="products-grid">
+    <div
+      *ngFor="let product of flashSales; trackBy: trackByProductId"
+      class="product-card"
+    >
+      <div class="card-inner">
+        <div class="image-container">
+          <div class="discount-tag" *ngIf="product.discountPercentage > 0">
+            -{{ product.discountPercentage }}%
+          </div>
+          <div class="action-icons">
+            <!-- ✅ Wishlist Heart Icon with Font Awesome -->
+            <span 
+              class="icon heart-icon" 
+              [class.active]="isInWishlist(product.id)"
+              (click)="toggleWishlist($event, product.id)"
+              title="Add to Wishlist"
+              style="cursor: pointer;"
+            >
+              <i [class]="isInWishlist(product.id) ? 'fas fa-heart' : 'far fa-heart'"></i>
+            </span>
+            
+            <!-- ✅ Eye Icon -->
+            <span
+              class="icon eye-icon"
+              title="Quick View"
+              [routerLink]="['/product-view', product.id]"
+              style="cursor: pointer"
+            >
+              <i class="far fa-eye"></i>
+            </span>
+          </div>
+          <img
+            [src]="getProductImage(product)"
+            [alt]="product.name"
+            class="product-image"
+            loading="lazy"
+            (error)="handleImageError($event, product)"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          />
+          <!-- ✅ Add to Cart Button -->
+          <button 
+            class="add-to-cart-btn"
+            (click)="addToCart($event, product.id)"
+          >
+            <i class="fas fa-shopping-cart"></i> Add To Cart
+          </button>
+        </div>
+
+        <div class="product-details">
+          <h3
+            class="product-name"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          >
+            {{ product.name }}
+          </h3>
+
+          <div class="price-info">
+            <span class="sale-price">${{ product.price | number : "1.2-2" }}</span>
+            <span class="original-price" *ngIf="product.oldPrice">
+              ${{ product.oldPrice | number : "1.2-2" }}
+            </span>
+          </div>
+
+          <div class="reviews-info">
+            <span class="stars">
+              <ng-container *ngFor="let star of getStars(product.rating)">
+                {{ star }}
+              </ng-container>
+            </span>
+            <span class="reviews-count">({{ product.reviewsCount }})</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers Section - WITH CART & WISHLIST -->
+<section class="best-sellers-section">
+  <div class="header-bar">
+    <div class="red-marker"></div>
+    <span class="tag-title">Best Sellers</span>
+    <h2 class="title">Best Selling Products</h2>
+    <a routerLink="/Products" class="view-all-btn">View All</a>
+  </div>
+
+  <div class="products-grid">
+    <div
+      *ngFor="let product of bestSellingProducts; trackBy: trackByProductId"
+      class="product-card"
+    >
+      <div class="card-inner">
+        <div class="image-container">
+          <div class="discount-tag" *ngIf="product.discountPercentage > 0">
+            -{{ product.discountPercentage }}%
+          </div>
+
+          <div class="action-icons">
+            <!-- ✅ Wishlist Heart Icon -->
+            <span 
+              class="icon heart-icon" 
+              [class.active]="isInWishlist(product.id)"
+              (click)="toggleWishlist($event, product.id)"
+              title="Add to Wishlist"
+              style="cursor: pointer;"
+            >
+              <i [class]="isInWishlist(product.id) ? 'fas fa-heart' : 'far fa-heart'"></i>
+            </span>
+            
+            <!-- ✅ Eye Icon -->
+            <span
+              class="icon eye-icon"
+              title="Quick View"
+              [routerLink]="['/product-view', product.id]"
+              style="cursor: pointer"
+            >
+              <i class="far fa-eye"></i>
+            </span>
+          </div>
+
+          <img
+            [src]="getProductImage(product)"
+            [alt]="product.name"
+            class="product-image"
+            loading="lazy"
+            (error)="handleImageError($event, product)"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          />
+          <!-- ✅ Add to Cart Button -->
+          <button 
+            class="add-to-cart-btn"
+            (click)="addToCart($event, product.id)"
+          >
+            <i class="fas fa-shopping-cart"></i> Add To Cart
+          </button>
+        </div>
+
+        <div class="product-details">
+          <h3
+            class="product-name"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          >
+            {{ product.name }}
+          </h3>
+
+          <div class="price-info">
+            <span class="sale-price">${{ product.price | number : "1.0-2" }}</span>
+            <span class="original-price" *ngIf="product.oldPrice">
+              ${{ product.oldPrice | number : "1.0-2" }}
+            </span>
+          </div>
+
+          <div class="reviews-info">
+            <span class="stars">
+              <ng-container *ngFor="let star of getStars(product.rating)">
+                {{ star }}
+              </ng-container>
+            </span>
+            <span class="reviews-count">({{ product.reviewsCount }})</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Explore Products Section - WITH CART & WISHLIST -->
+<section class="explore-products-section">
+  <div class="header-bar">
+    <div class="red-marker"></div>
+    <span class="tag-title">Our Products</span>
+    <h2 class="title">Explore Our Products</h2>
+    <a routerLink="/Products" class="view-all-btn">View All</a>
+  </div>
+
+  <div class="products-grid">
+    <div
+      *ngFor="let product of featuredProducts; trackBy: trackByProductId"
+      class="product-card"
+    >
+      <div class="card-inner">
+        <div class="image-container">
+          <div class="action-icons">
+            <!-- ✅ Wishlist Heart Icon -->
+            <span 
+              class="icon heart-icon" 
+              [class.active]="isInWishlist(product.id)"
+              (click)="toggleWishlist($event, product.id)"
+              title="Add to Wishlist"
+              style="cursor: pointer;"
+            >
+              <i [class]="isInWishlist(product.id) ? 'fas fa-heart' : 'far fa-heart'"></i>
+            </span>
+            
+            <!-- ✅ Eye Icon -->
+            <span
+              class="icon eye-icon"
+              title="Quick View"
+              [routerLink]="['/product-view', product.id]"
+              style="cursor: pointer"
+            >
+              <i class="far fa-eye"></i>
+            </span>
+          </div>
+
+          <img
+            [src]="getProductImage(product)"
+            [alt]="product.name"
+            class="product-image"
+            loading="lazy"
+            (error)="handleImageError($event, product)"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          />
+
+          <!-- ✅ Add to Cart Button -->
+          <button 
+            class="add-to-cart-btn"
+            (click)="addToCart($event, product.id)"
+          >
+            <i class="fas fa-shopping-cart"></i> Add To Cart
+          </button>
+        </div>
+
+        <div class="product-details">
+          <h3
+            class="product-name"
+            [routerLink]="['/product-view', product.id]"
+            style="cursor: pointer"
+          >
+            {{ product.name }}
+          </h3>
+
+          <div class="price-info">
+            <span class="sale-price">${{ product.price | number : "1.2-2" }}</span>
+          </div>
+
+          <div class="reviews-info">
+            <span class="stars">
+              <ng-container *ngFor="let star of getStars(product.rating)">
+                {{ star }}
+              </ng-container>
+            </span>
+            <span class="reviews-count">({{ product.reviewsCount }})</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

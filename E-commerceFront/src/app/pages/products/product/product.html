@@ -1,0 +1,221 @@
+<section class="product-detail-page">
+    
+    <!-- زر الرجوع -->
+    <a routerLink="/products" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back To Products
+    </a>
+
+    <div class="product-content-wrapper">
+        
+        <!-- قسم الصور -->
+        <div class="product-gallery">
+            <!-- الصور المصغرة الجانبية -->
+            <div class="thumbnail-list">
+                <div 
+                    class="thumbnail-item" 
+                    *ngFor="let image of productImages; let i = index"
+                    [class.active]="i === selectedImageIndex"
+                    (click)="selectImage(i)"
+                >
+                    <img [src]="image.src" [alt]="image.alt">
+                </div>
+            </div>
+            
+            <!-- الصورة الرئيسية -->
+            <div class="main-image">
+                <img 
+                    [src]="productImages[selectedImageIndex].src" 
+                    [alt]="productImages[selectedImageIndex].alt"
+                    [class.is-changing]="isImageChanging"
+                >
+            </div>
+        </div>
+
+        <!-- قسم التفاصيل -->
+        <div class="product-details">
+            
+            <h1 class="product-title">Xiaomi 14 Ultra</h1>
+            
+            <!-- التقييم والمخزون -->
+            <div class="rating-stock-line">
+                <div class="rating">
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star-half-alt half"></i>
+                    
+                    <button class="reviews-link" (click)="openReviewsPopup()">
+                        ({{ allReviews.length }} Reviews)
+                    </button>
+                </div>
+                <span class="stock-status">
+                    <span class="separator-text">|</span>
+                    <span class="in-stock">In Stock</span>
+                </span>
+            </div>
+
+            <!-- السعر -->
+            <p class="price-big">${{ productPrice | number:'1.2-2' }}</p>
+
+            <!-- الوصف القصير -->
+            <p class="short-description">
+                Experience professional photography with Leica-engineered cameras. 
+                The Xiaomi 14 Ultra combines cutting-edge technology with elegant design.
+            </p>
+
+            <hr class="separator">
+            
+            <!-- خيارات الشراء -->
+            <div class="purchase-options">
+                <div class="quantity-control">
+                    <button class="qty-btn minus-btn" (click)="updateQuantity(-1)" [disabled]="quantity <= 1">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <input type="text" class="qty-input" [value]="quantity" readonly>
+                    <button class="qty-btn plus-btn" (click)="updateQuantity(1)" [disabled]="quantity >= 10">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                
+                <button class="buy-now-btn">
+                    <i class="fas fa-bolt"></i>
+                    Buy Now
+                </button>
+            </div>
+
+            <!-- السعر الإجمالي -->
+            <div class="total-price-line">
+                <span class="label">Total Price:</span> 
+                <span class="total-amount">${{ totalPrice | number:'1.2-2' }}</span>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="action-btn-row">
+                <button class="add-to-cart-btn">
+                    <i class="fas fa-shopping-cart"></i> 
+                    Add to Cart
+                </button>
+                <button class="wishlist-btn" title="Add to Wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <hr class="separator">
+
+            <!-- معلومات التوصيل -->
+            <div class="delivery-info-box">
+                <div class="info-item">
+                    <div class="icon-container">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="info-title">Free Delivery</span>
+                        <span class="info-desc">Enter your postal code for delivery availability</span>
+                    </div>
+                </div>
+
+                <hr class="info-separator">
+
+                <div class="info-item">
+                    <div class="icon-container">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="info-title">Return Delivery</span>
+                        <span class="info-desc">Free 30-day delivery returns. <a href="#">Details</a></span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- نافذة المراجعات المنبثقة -->
+<div class="reviews-popup-overlay" *ngIf="isReviewsPopupOpen" (click)="closeReviewsPopup()">
+    <div class="reviews-popup-content" (click)="$event.stopPropagation()">
+        
+        <div class="popup-header">
+            <h3>
+                <i class="fas fa-comments"></i>
+                Customer Reviews ({{ allReviews.length }})
+            </h3>
+            <button class="close-btn" (click)="closeReviewsPopup()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="reviews-body-scrollable">
+            <div class="review-item" *ngFor="let review of allReviews">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <span class="reviewer-avatar">{{ review.user.charAt(0) }}</span>
+                        <div class="reviewer-details">
+                            <span class="reviewer-name">{{ review.user }}</span>
+                            <span class="review-date">{{ review.date | date: 'MMM d, y' }}</span>
+                        </div>
+                    </div>
+                    <div class="review-rating">
+                        <i *ngFor="let star of getRatingStars(review.rating)" 
+                           [ngClass]="{
+                             'fas fa-star full': star === 'full',
+                             'fas fa-star-half-alt half': star === 'half',
+                             'far fa-star empty': star === 'empty'
+                           }">
+                        </i>
+                    </div>
+                </div>
+                <p class="review-text">{{ review.comment }}</p>
+            </div>
+            
+            <div *ngIf="allReviews.length === 0" class="no-reviews-message">
+                <i class="fas fa-comment-dots"></i>
+                <p>No reviews yet. Be the first to review!</p>
+            </div>
+        </div>
+
+        <hr class="popup-separator">
+
+        <!-- قسم إضافة مراجعة جديدة -->
+        <div class="add-review-section">
+            <h4>
+                <i class="fas fa-pen"></i>
+                Write Your Review
+            </h4>
+            
+            <div class="new-rating-selector">
+                <label>Your Rating:</label>
+                <div class="stars-container">
+                    <span 
+                        class="rating-star-input" 
+                        *ngFor="let star of [1, 2, 3, 4, 5]" 
+                        (click)="newReview.rating = star"
+                        [class.selected]="star <= newReview.rating"
+                    >
+                        <i class="fas fa-star"></i>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="comment-input-wrapper">
+                <textarea 
+                    [(ngModel)]="newReview.comment"
+                    placeholder="Share your experience with this product..." 
+                    rows="4" 
+                    maxlength="500"
+                ></textarea>
+                <span class="char-count">{{ newReview.comment.length }}/500</span>
+            </div>
+            
+            <button 
+                class="submit-review-btn" 
+                (click)="submitReview()" 
+                [disabled]="!newReview.comment.trim() || newReview.rating === 0"
+            >
+                <i class="fas fa-paper-plane"></i>
+                Submit Review
+            </button>
+        </div>
+    </div>
+</div>

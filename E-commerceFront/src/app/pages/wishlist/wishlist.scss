@@ -1,0 +1,189 @@
+// الألوان والمتغيرات
+$primary-red: #e54c4c;
+$text-dark: #333;
+$text-grey: #666;
+$border-color: #ddd;
+$bg-light: #f8f8f8;
+$card-bg: #fff;
+$transition-speed: 0.3s;
+
+.wishlist-page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 15px;
+    font-family: Arial, sans-serif;
+}
+
+// =====================================
+// HEADER & ACTIONS
+// =====================================
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid $border-color;
+    padding-bottom: 15px;
+
+    .section-heading {
+        font-size: 1.5rem;
+        color: $text-dark;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .btn-move-all {
+        background-color: transparent;
+        color: $text-dark;
+        border: 1px solid $text-dark; // حدود سوداء كما في الصورة
+        padding: 10px 20px;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all $transition-speed;
+        
+        &:hover:not(:disabled) {
+            background-color: $text-dark;
+            color: white;
+        }
+        
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+
+// =====================================
+// PRODUCT GRID & CARD
+// =====================================
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    transition: box-shadow $transition-speed;
+
+    &:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .card-action-icons {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        
+        // الأيقونة الدائرية السوداء/الرمادية كما في الصورة
+        .icon-delete,
+        .icon-view {
+            background-color: $text-dark;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity $transition-speed;
+            
+            &:hover {
+                opacity: 1;
+                // لون أيقونة الحذف يمكن أن يتغير للأحمر
+                &.icon-delete { background-color: $primary-red; }
+            }
+        }
+    }
+    
+    .product-image-wrapper {
+        position: relative;
+        padding: 20px;
+        background-color: $bg-light;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .discount-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: $primary-red;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8em;
+        z-index: 5;
+    }
+
+    .product-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    
+    .product-name {
+        font-size: 1.2rem;
+        color: $text-dark;
+        margin: 15px 10px 5px 10px;
+        font-weight: 600;
+    }
+    
+    .product-prices {
+        margin-bottom: 15px;
+        .current-price {
+            font-weight: bold;
+            color: $primary-red;
+            margin-right: 8px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: $text-grey;
+            font-size: 0.9em;
+        }
+    }
+    
+    .btn-add-to-cart {
+        width: 100%;
+        background-color: $text-dark; // زر أسود بالكامل كما في الصورة
+        color: white;
+        border: none;
+        padding: 12px 0;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color $transition-speed;
+        
+        &:hover {
+            background-color: $primary-red; // يتغير للأحمر عند التحويم
+        }
+        
+        i {
+            margin-right: 8px;
+        }
+    }
+}
+
+.empty-wishlist-message {
+    grid-column: 1 / -1; // يأخذ العرض بالكامل
+    text-align: center;
+    padding: 50px 0;
+    font-size: 1.2rem;
+    color: $text-grey;
+}

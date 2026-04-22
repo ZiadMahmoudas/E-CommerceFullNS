@@ -1,0 +1,202 @@
+/* Define primary colors */
+$primary-red: #e54747;
+$text-dark: #333;
+$text-gray: #666;
+$input-bg: #f5f5f5;
+$error-red: #ff3333;
+
+.contact-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 15px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    gap: 30px;
+
+    @media (max-width: 992px) {
+        flex-direction: column;
+    }
+}
+
+/* --- Left Side: Contact Info Card --- */
+.contact-info-card {
+    flex: 1;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    hr {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 25px 0;
+    }
+
+    .info-group {
+        .icon-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+
+            .icon {
+                background-color: $primary-red;
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 1.2rem;
+                margin-left: 15px;
+            }
+
+            .title {
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: $text-dark;
+                margin: 0;
+            }
+        }
+
+        .desc, .phone, .email {
+            font-size: 0.9rem;
+            color: $text-gray;
+            margin-bottom: 8px;
+        }
+
+        .phone, .email {
+            font-weight: 600;
+            color: $text-dark;
+        }
+    }
+}
+
+
+/* --- Right Side: Contact Form Card --- */
+.contact-form-card {
+    flex: 2;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+    }
+}
+
+.input-group {
+    flex: 1;
+    position: relative;
+    
+    .form-control {
+        width: 100%;
+        padding: 15px 15px 15px 15px;
+        background-color: $input-bg;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 1rem;
+        color: $text-dark;
+        transition: border-color 0.3s;
+
+        &:focus {
+            outline: none;
+            border-color: #aaa;
+        }
+    }
+
+    /* Textarea specific styles */
+    textarea.form-control {
+        resize: none;
+        height: 180px; 
+    }
+    
+    /* Validation: Highlight field if invalid and touched/dirty */
+    .ng-invalid.ng-touched:not(textarea) {
+        border-color: $error-red;
+        border-width: 1px; 
+        padding: 15px 15px 15px 15px;
+    }
+}
+
+/* --- Float Label Implementation --- */
+.float-label {
+    position: absolute;
+    left: 15px;
+    top: 20%; /* Center vertically initially */
+    transform: translateY(-0%);
+    color: $text-gray;
+    font-size: 1rem;
+    transition: all 0.2s ease-out;
+    pointer-events: none; /* Allows clicks to pass through to the input */
+    background-color: $input-bg;
+    padding: 0 5px;
+    
+    /* Floating State: Moves up and shrinks */
+    &.floating {
+        top: 0;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+        color: $primary-red;
+        padding: 0 5px;
+    }
+    
+    /* When the input is focused, make the label float */
+    .form-control:focus + & {
+        @extend .floating;
+    }
+}
+
+/* Special handling for the Message Textarea label */
+.textarea-label {
+    top: 15px; /* Adjust starting position for textarea */
+    transform: none;
+    
+    &.floating,
+    .form-control:focus + & {
+        top: 0;
+        transform: translateY(-50%);
+    }
+}
+
+/* --- Validation Message Styling --- */
+.validation-message {
+    color: $error-red;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    padding-left: 5px;
+}
+
+/* --- Submit Button --- */
+.submit-container {
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+}
+
+.send-message-btn {
+    background-color: $primary-red;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: darken($primary-red, 10%);
+    }
+    
+    &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+}

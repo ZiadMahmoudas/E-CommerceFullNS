@@ -1,0 +1,333 @@
+<div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" [class.closed]="!isSidebarOpen">
+        <div class="sidebar-header">
+          <h2 class="logo">
+            <i class="fas fa-store"></i>
+            <span *ngIf="isSidebarOpen">Admin Panel</span>
+          </h2>
+          <button class="toggle-btn" (click)="toggleSidebar()">
+            <i class="fas" [class.fa-bars]="!isSidebarOpen" [class.fa-times]="isSidebarOpen"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span *ngIf="isSidebarOpen">Dashboard</span>
+          </a>
+          <a routerLink="/admin/products" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-box"></i>
+            <span *ngIf="isSidebarOpen">Products</span>
+          </a>
+          <a routerLink="/admin/categories" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-tags"></i>
+            <span *ngIf="isSidebarOpen">Categories</span>
+          </a>
+          <a routerLink="/admin/orders" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-shopping-cart"></i>
+            <span *ngIf="isSidebarOpen">Orders</span>
+          </a>
+          <a routerLink="/admin/users" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-users"></i>
+            <span *ngIf="isSidebarOpen">Users</span>
+          </a>
+          <a routerLink="/admin/settings" routerLinkActive="active" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span *ngIf="isSidebarOpen">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main-content">
+        <div class="page-header">
+          <div class="header-left">
+            <h1><i class="fas fa-cog"></i> Store Settings</h1>
+            <p class="subtitle">Manage your store configuration</p>
+          </div>
+        </div>
+
+        <div class="settings-container">
+          <!-- Tabs Navigation -->
+          <div class="tabs-nav">
+            <button 
+              class="tab-btn" 
+              [class.active]="activeTab === 'general'"
+              (click)="activeTab = 'general'"
+            >
+              <i class="fas fa-store"></i> General
+            </button>
+            <button 
+              class="tab-btn" 
+              [class.active]="activeTab === 'pricing'"
+              (click)="activeTab = 'pricing'"
+            >
+              <i class="fas fa-dollar-sign"></i> Pricing
+            </button>
+            <button 
+              class="tab-btn" 
+              [class.active]="activeTab === 'shipping'"
+              (click)="activeTab = 'shipping'"
+            >
+              <i class="fas fa-shipping-fast"></i> Shipping
+            </button>
+            <button 
+              class="tab-btn" 
+              [class.active]="activeTab === 'seo'"
+              (click)="activeTab = 'seo'"
+            >
+              <i class="fas fa-search"></i> SEO
+            </button>
+            <button 
+              class="tab-btn" 
+              [class.active]="activeTab === 'features'"
+              (click)="activeTab = 'features'"
+            >
+              <i class="fas fa-puzzle-piece"></i> Features
+            </button>
+          </div>
+
+          <!-- Settings Forms -->
+          <form [formGroup]="settingsForm" (ngSubmit)="saveSettings()" class="settings-form">
+            
+            <!-- General Settings Tab -->
+            <div class="tab-content" *ngIf="activeTab === 'general'">
+              <div class="section-card">
+                <h3><i class="fas fa-info-circle"></i> Store Information</h3>
+                
+                <div class="form-group">
+                  <label>Store Name *</label>
+                  <input 
+                    type="text" 
+                    formControlName="storeName" 
+                    class="form-control"
+                    placeholder="My Awesome Store"
+                  >
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Store Email *</label>
+                    <input 
+                      type="email" 
+                      formControlName="storeEmail" 
+                      class="form-control"
+                      placeholder="info@store.com"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Store Phone *</label>
+                    <input 
+                      type="tel" 
+                      formControlName="storePhone" 
+                      class="form-control"
+                      placeholder="+20 123 456 7890"
+                    >
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Store Address</label>
+                  <textarea 
+                    formControlName="storeAddress" 
+                    class="form-control"
+                    rows="3"
+                    placeholder="123 Main St, Cairo, Egypt"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing Settings Tab -->
+            <div class="tab-content" *ngIf="activeTab === 'pricing'">
+              <div class="section-card">
+                <h3><i class="fas fa-tags"></i> Currency & Tax</h3>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Currency</label>
+                    <select formControlName="currency" class="form-control">
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                      <option value="EGP">EGP (E£)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Tax Rate (%)</label>
+                    <input 
+                      type="number" 
+                      formControlName="taxRate" 
+                      class="form-control"
+                      placeholder="14"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                    >
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <i class="fas fa-info-circle"></i>
+                  <p>Tax rate will be applied to all products automatically at checkout.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shipping Settings Tab -->
+            <div class="tab-content" *ngIf="activeTab === 'shipping'">
+              <div class="section-card">
+                <h3><i class="fas fa-truck"></i> Shipping Configuration</h3>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Shipping Cost ($)</label>
+                    <input 
+                      type="number" 
+                      formControlName="shippingCost" 
+                      class="form-control"
+                      placeholder="10.00"
+                      min="0"
+                      step="0.01"
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Free Shipping Threshold ($)</label>
+                    <input 
+                      type="number" 
+                      formControlName="freeShippingThreshold" 
+                      class="form-control"
+                      placeholder="100.00"
+                      min="0"
+                      step="0.01"
+                    >
+                  </div>
+                </div>
+
+                <div class="info-box success">
+                  <i class="fas fa-check-circle"></i>
+                  <p>Orders over <strong>\${{settingsForm.get('freeShippingThreshold')?.value || 0}}</strong> will get free shipping!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEO Settings Tab -->
+            <div class="tab-content" *ngIf="activeTab === 'seo'">
+              <div class="section-card">
+                <h3><i class="fas fa-globe"></i> Search Engine Optimization</h3>
+                
+                <div class="form-group">
+                  <label>Meta Title</label>
+                  <input 
+                    type="text" 
+                    formControlName="metaTitle" 
+                    class="form-control"
+                    placeholder="Best Online Store - Shop Now"
+                    maxlength="60"
+                  >
+                  <small>{{ settingsForm.get('metaTitle')?.value?.length || 0 }}/60 characters</small>
+                </div>
+
+                <div class="form-group">
+                  <label>Meta Description</label>
+                  <textarea 
+                    formControlName="metaDescription" 
+                    class="form-control"
+                    rows="3"
+                    placeholder="Shop the latest products with free shipping..."
+                    maxlength="160"
+                  ></textarea>
+                  <small>{{ settingsForm.get('metaDescription')?.value?.length || 0 }}/160 characters</small>
+                </div>
+
+                <div class="info-box">
+                  <i class="fas fa-lightbulb"></i>
+                  <p><strong>Tip:</strong> Include relevant keywords to improve your store's visibility in search engines.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Features Settings Tab -->
+            <div class="tab-content" *ngIf="activeTab === 'features'">
+              <div class="section-card">
+                <h3><i class="fas fa-toggle-on"></i> Feature Toggles</h3>
+                
+                <div class="feature-toggles">
+                  <div class="toggle-item">
+                    <div class="toggle-info">
+                      <i class="fas fa-user-check"></i>
+                      <div>
+                        <strong>Guest Checkout</strong>
+                        <p>Allow customers to checkout without creating an account</p>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" formControlName="allowGuestCheckout">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-info">
+                      <i class="fas fa-star"></i>
+                      <div>
+                        <strong>Product Reviews</strong>
+                        <p>Enable customers to leave reviews on products</p>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" formControlName="enableReviews">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-info">
+                      <i class="fas fa-heart"></i>
+                      <div>
+                        <strong>Wishlist</strong>
+                        <p>Allow customers to save products to their wishlist</p>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" formControlName="enableWishlist">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item danger">
+                    <div class="toggle-info">
+                      <i class="fas fa-tools"></i>
+                      <div>
+                        <strong>Maintenance Mode</strong>
+                        <p>Temporarily disable the store for maintenance</p>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" formControlName="maintenanceMode">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" [disabled]="settingsForm.invalid || isSaving">
+                <i class="fas" [class.fa-save]="!isSaving" [class.fa-spinner]="isSaving" [class.fa-spin]="isSaving"></i>
+                {{ isSaving ? 'Saving...' : 'Save Settings' }}
+              </button>
+              <button type="button" class="btn-secondary" (click)="resetForm()">
+                <i class="fas fa-undo"></i>
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>

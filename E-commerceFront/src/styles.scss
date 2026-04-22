@@ -1,0 +1,198 @@
+/* You can add global styles to this file, and also import other style files */
+.main-banner-owl .owl-nav,.main-banner-owl .owl-dots{
+  display: none;
+}
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+a,button{
+    text-decoration: none;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    box-shadow: none;
+    background-color: transparent;
+}
+body{
+    overflow-x: hidden;
+}
+li,ul{
+    list-style: none;
+}
+/* You can add global styles to this file, and also import other style files */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+a,button{
+    text-decoration: none;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background-color: transparent;
+}
+li,ul{
+    list-style: none;
+}
+body{
+    scroll-behavior: smooth;
+}
+.main-banner-owl {
+    .owl-carousel, .owl-stage-outer, .owl-stage, .owl-item {
+        height: 100%;
+    }
+    
+    .owl-nav {
+        display: none;
+    }
+
+    .owl-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: flex; /* تأكد أنها تظهر */
+
+        .owl-dot span {
+            width: 10px;
+            height: 10px;
+            margin: 0 5px;
+            background: rgba(255, 255, 255, 0.5) !important;
+            transition: background 0.3s;
+        }
+        &.active span {
+            background: white !important;
+        }
+    }
+}
+
+// ==================== STRIPE STYLING ====================
+.stripe-element-container {
+  margin-bottom: 20px;
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.stripe-wrapper {
+  width: 300px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px;
+  background: white;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: #9ca3af;
+  }
+  
+  // ⬇️ التحكم في الـ iframe الداخلي
+  ::ng-deep .StripeElement {
+    width: 100% !important;
+    
+    iframe {
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+  
+  // ⬇️ classes اللي عرفناها في الـ options
+  ::ng-deep .stripe-card-element {
+    width: 100% !important;
+  }
+  
+  ::ng-deep .stripe-card-focus {
+    outline: none;
+    
+    iframe {
+      border: none !important;
+    }
+  }
+  
+  ::ng-deep .stripe-card-invalid {
+    color: #dc3545;
+    
+    iframe {
+      border: none !important;
+    }
+  }
+}
+
+// حالة التحميل
+.loading-stripe {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+// الـ secure badge
+.secure-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #059669;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  padding: 8px 12px;
+  background: #f0fdf4;
+  border-radius: 6px;
+  border: 1px solid #bbf7d0;
+}
+
+// الـ card logos
+.payment-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  
+  .card-logo {
+    height: 24px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.stripe-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  
+  h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 18px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .stripe-wrapper {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .stripe-card-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+

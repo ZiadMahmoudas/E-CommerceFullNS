@@ -1,0 +1,315 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Product' : 'Create New Product' }}</h2>
+    <button class="back-btn" (click)="goBack()">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </button>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+    <!-- Basic Information -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input 
+          type="text" 
+          formControlName="name" 
+          class="form-control"
+          placeholder="Enter product name"
+        >
+        <div class="error" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+          Product name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea 
+          formControlName="description" 
+          class="form-control"
+          rows="4"
+          placeholder="Enter product description"
+        ></textarea>
+        <div class="error" *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+          Description is required
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select formControlName="categoryId" class="form-control">
+            <option value="">Select Category</option>
+            <option *ngFor="let cat of categories" [value]="cat.id">
+              {{ cat.name }}
+            </option>
+          </select>
+          <div class="error" *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+            Category is required
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing & Stock -->
+    <div class="form-section">
+      <h3>Pricing & Stock</h3>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price *</label>
+          <input 
+            type="number" 
+            formControlName="price" 
+            class="form-control"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          >
+          <div class="error" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+            Valid price is required
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Old Price</label>
+          <input 
+            type="number" 
+            formControlName="oldPrice" 
+            class="form-control"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Discount %</label>
+          <input 
+            type="number" 
+            formControlName="discountPercentage" 
+            class="form-control"
+            placeholder="0"
+            min="0"
+            max="100"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Stock Quantity *</label>
+          <input 
+            type="number" 
+            formControlName="stock" 
+            class="form-control"
+            placeholder="0"
+            min="0"
+          >
+          <div class="error" *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
+            Stock quantity is required
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Features -->
+    <div class="form-section">
+      <div class="section-header">
+        <h3>Product Features</h3>
+        <button type="button" class="add-btn" (click)="addFeature()">
+          <i class="fas fa-plus"></i> Add Feature
+        </button>
+      </div>
+
+      <div formArrayName="features" class="features-list">
+        <div *ngFor="let feature of features.controls; let i = index" 
+             [formGroupName]="i" 
+             class="feature-item">
+          <div class="form-row">
+            <div class="form-group">
+              <input 
+                type="text" 
+                formControlName="featureName" 
+                class="form-control"
+                placeholder="Feature name (e.g., Screen Size)"
+              >
+              <div class="error" *ngIf="feature.get('featureName')?.invalid && feature.get('featureName')?.touched">
+                Feature name is required
+              </div>
+            </div>
+            <div class="form-group">
+              <input 
+                type="text" 
+                formControlName="featureValue" 
+                class="form-control"
+                placeholder="Feature value (e.g., 6.7 inches)"
+              >
+              <div class="error" *ngIf="feature.get('featureValue')?.invalid && feature.get('featureValue')?.touched">
+                Feature value is required
+              </div>
+            </div>
+            <div class="form-group">
+              <input 
+                type="number" 
+                formControlName="displayOrder" 
+                class="form-control"
+                placeholder="Order"
+                min="0"
+              >
+            </div>
+            <button type="button" class="remove-btn" (click)="removeFeature(i)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Flags -->
+    <div class="form-section">
+      <h3>Product Display Options</h3>
+      
+      <div class="checkboxes-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isFeatured">
+          <span>Featured Product</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isBestSeller">
+          <span>Best Seller</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isFlashSale">
+          <span>Flash Sale</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="isNewArrival">
+          <span>New Arrival</span>
+        </label>
+
+        <label class="checkbox-label" *ngIf="isEditMode">
+          <input type="checkbox" formControlName="isActive">
+          <span>Active</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ✅ FIXED: Image Upload Section - No ExpressionChanged Error -->
+    <div class="form-section">
+      <h3>Product Images</h3>
+      
+      <!-- Selected Files Preview -->
+      <div class="selected-files" *ngIf="filePreviews.length > 0">
+        <h4>Selected Images ({{ filePreviews.length }})</h4>
+        <div class="file-previews">
+          <div *ngFor="let preview of filePreviews; let i = index" class="file-preview">
+            <img [src]="getFilePreview(preview)" alt="Preview" class="preview-image">
+            <span class="file-name">{{ preview.file.name }}</span>
+            <div class="file-actions">
+              <label class="primary-checkbox">
+                <input 
+                  type="radio" 
+                  [checked]="primaryImageIndex === i"
+                  (change)="setPrimaryImageIndex(i)"
+                  name="primaryImage"
+                >
+                <span>Primary</span>
+              </label>
+              <button type="button" class="remove-file-btn" (click)="removeSelectedFile(i)">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <button 
+          type="button" 
+          class="upload-all-btn"
+          (click)="uploadAllImages()"
+          [disabled]="isUploadingImages || !productId"
+        >
+          <i class="fas fa-cloud-upload-alt"></i>
+          {{ isUploadingImages ? 'Uploading...' : 'Upload All Images' }}
+        </button>
+        
+        <p class="upload-info" *ngIf="!productId">
+          <i class="fas fa-info-circle"></i>
+          Save the product first to upload images
+        </p>
+      </div>
+
+      <!-- Upload New Images -->
+      <div class="image-upload">
+        <input 
+          type="file" 
+          #fileInput
+          (change)="onFilesSelected($event)"
+          accept="image/*"
+          multiple
+          style="display: none"
+        >
+        <button type="button" class="upload-btn" (click)="fileInput.click()">
+          <i class="fas fa-cloud-upload-alt"></i> Select Images
+        </button>
+        <small class="upload-hint">You can select multiple images</small>
+      </div>
+
+      <!-- Existing Images (Edit Mode) -->
+      <div class="existing-images" *ngIf="isEditMode && uploadedImages.length > 0">
+        <h4>Existing Images ({{ uploadedImages.length }})</h4>
+        <div class="images-grid">
+          <div *ngFor="let image of uploadedImages" class="image-item" [class.primary]="image.isPrimary">
+            <img [src]="image.imageUrl" alt="Product image" class="product-image">
+            <div class="image-actions">
+              <span class="primary-badge" *ngIf="image.isPrimary">
+                <i class="fas fa-star"></i> Primary
+              </span>
+              <button 
+                type="button" 
+                class="set-primary-btn"
+                (click)="setExistingImageAsPrimary(image)"
+                *ngIf="!image.isPrimary"
+                title="Set as primary"
+              >
+                <i class="fas fa-star"></i>
+              </button>
+              <button 
+                type="button" 
+                class="delete-btn"
+                (click)="deleteExistingImage(image)"
+                title="Delete image"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Message for Create Mode -->
+      <div *ngIf="!isEditMode && filePreviews.length === 0" class="create-mode-info">
+        <i class="fas fa-info-circle"></i>
+        <span>You can add images after creating the product</span>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="goBack()">
+        Cancel
+      </button>
+      <button 
+        type="submit" 
+        class="btn-primary"
+        [disabled]="productForm.invalid || isSubmitting"
+      >
+        <i class="fas fa-save"></i>
+        {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update Product' : 'Create Product') }}
+      </button>
+    </div>
+  </form>
+</div>

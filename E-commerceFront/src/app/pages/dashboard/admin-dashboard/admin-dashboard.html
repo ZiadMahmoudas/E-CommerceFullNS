@@ -1,0 +1,350 @@
+<div class="admin-dashboard-layout">
+  
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" [class.closed]="!isSidebarOpen">
+    <div class="sidebar-header">
+      <h2 class="logo">
+        <i class="fas fa-store"></i>
+        <span *ngIf="isSidebarOpen">Admin Panel</span>
+      </h2>
+      <button class="toggle-btn" (click)="toggleSidebar()">
+        <i class="fas" [class.fa-bars]="!isSidebarOpen" [class.fa-times]="isSidebarOpen"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="./" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span *ngIf="isSidebarOpen">Dashboard</span>
+      </a>
+
+      <a routerLink="./products/create" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-box"></i>
+        <span *ngIf="isSidebarOpen">Add Product</span>
+      </a>
+
+      <a routerLink="./category/create" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-tags"></i>
+        <span *ngIf="isSidebarOpen">Create Category</span>
+      </a>
+      
+      <a routerLink="./categories" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-list"></i>
+        <span *ngIf="isSidebarOpen">All Categories</span>
+      </a>
+      
+      <a routerLink="./orders" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span *ngIf="isSidebarOpen">Orders</span>
+      </a>
+
+      <a routerLink="./coupon-management" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-users"></i>
+        <span *ngIf="isSidebarOpen">CouponManagement</span>
+      </a>
+
+      <a routerLink="./settings" routerLinkActive="active" class="nav-item">
+        <i class="fas fa-cog"></i>
+        <span *ngIf="isSidebarOpen">Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" *ngIf="currentUser && isSidebarOpen">
+        <div class="user-avatar">
+          {{ currentUser.userName?.charAt(0)?.toUpperCase() }}
+        </div>
+        <div class="user-details">
+          <span class="user-name">{{ currentUser.userName }}</span>
+          <span class="user-role">{{ currentUser.role }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span *ngIf="isSidebarOpen">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main-content">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="page-title">
+        <h1>Dashboard Overview</h1>
+        <p class="subtitle">Welcome back, {{ currentUser?.userName }}!</p>
+      </div>
+      <div class="top-bar-actions">
+        <button class="icon-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="icon-btn" title="Messages">
+          <i class="fas fa-envelope"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon products-icon">
+          <i class="fas fa-box"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Total Products</h3>
+          <p class="stat-number">{{ totalProducts }}</p>
+          <span class="stat-change positive">
+            <i class="fas fa-arrow-up"></i> All Products
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon categories-icon">
+          <i class="fas fa-tags"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Categories</h3>
+          <p class="stat-number">{{ totalCategories }}</p>
+          <span class="stat-change positive">
+            <i class="fas fa-arrow-up"></i> Available
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon active-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Active Products</h3>
+          <p class="stat-number">{{ activeProducts }}</p>
+          <span class="stat-change">
+            {{ totalProducts - activeProducts }} inactive
+          </span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stock-icon">
+          <i class="fas fa-warehouse"></i>
+        </div>
+        <div class="stat-info">
+          <h3>Total Stock</h3>
+          <p class="stat-number">{{ totalStock }}</p>
+          <span class="stat-change">
+            Total items in stock
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-section">
+      <div class="section-header">
+        <h2>Quick Actions</h2>
+      </div>
+
+      <div class="quick-actions-grid">
+        <a routerLink="./products/create" class="quick-action-card">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add New Product</span>
+        </a>
+
+        <a routerLink="./category/create" class="quick-action-card">
+          <i class="fas fa-folder-plus"></i>
+          <span>Add New Category</span>
+        </a>
+
+        <a routerLink="./categories" class="quick-action-card">
+          <i class="fas fa-list"></i>
+          <span>Manage Categories</span>
+        </a>
+
+        <a routerLink="./settings" class="quick-action-card">
+          <i class="fas fa-sliders-h"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- All Products Section with Search & Pagination -->
+    <div class="dashboard-section">
+      <div class="section-header">
+        <h2>All Products</h2>
+        <span class="products-count">{{ filteredProducts.length }} products found</span>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="products-filters">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm" 
+            (ngModelChange)="applyFilters()"
+            placeholder="Search products by name or description..."
+            class="search-input"
+          >
+        </div>
+
+        <div class="filter-controls">
+          <select 
+            [(ngModel)]="selectedCategory" 
+            (ngModelChange)="applyFilters()"
+            class="category-filter"
+          >
+            <option value="all">All Categories</option>
+            <option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="products-table-wrapper" *ngIf="!isLoading">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of paginatedProducts">
+              <td>
+                <img 
+                  [src]="getProductImage(product)" 
+                  [alt]="product.name" 
+                  class="product-thumbnail"
+                  (error)="handleImageError($event)"
+                >
+              </td>
+              <td>
+                <div class="product-name-cell">
+                  <strong>{{ product.name }}</strong>
+                  <small>{{ product.description | slice:0:50 }}...</small>
+                </div>
+              </td>
+              <td>
+                <span class="category-badge">{{ product.categoryName }}</span>
+              </td>
+              <td>
+                <span class="price-cell">${{ product.price | number:'1.2-2' }}</span>
+                <span *ngIf="product.oldPrice" class="old-price">
+                  ${{ product.oldPrice | number:'1.2-2' }}
+                </span>
+              </td>
+              <td>
+                <span class="stock-cell" [class.low-stock]="product.stock < 10" [class.out-of-stock]="product.stock === 0">
+                  {{ product.stock }}
+                </span>
+              </td>
+              <td>
+                <span 
+                  class="status-badge" 
+                  [class.active]="product.isActive" 
+                  [class.inactive]="!product.isActive"
+                  (click)="toggleProductStatus(product)"
+                >
+                  {{ product.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="action-btn edit-btn" (click)="editProduct(product.id)" title="Edit">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="action-btn delete-btn" (click)="deleteProduct(product)" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- No Products Message -->
+        <div *ngIf="filteredProducts.length === 0" class="empty-state">
+          <i class="fas fa-box-open"></i>
+          <h3>No products found</h3>
+          <p *ngIf="searchTerm || selectedCategory !== 'all'">
+            Try adjusting your search or filters
+          </p>
+          <button routerLink="./products/create" class="primary-btn">
+            <i class="fas fa-plus"></i> Add Your First Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        Loading products...
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="filteredProducts.length > 0" class="pagination-container">
+        <div class="pagination-info">
+          Showing {{ (currentPage - 1) * pageSize + 1 }} to 
+          <!-- {{ Math.min(currentPage * pageSize, filteredProducts.length) }} of  -->
+          {{ filteredProducts.length }} products
+        </div>
+        
+        <div class="pagination-controls">
+          <button 
+            class="pagination-btn" 
+            [class.disabled]="currentPage === 1"
+            (click)="previousPage()"
+          >
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+
+          <div class="page-numbers">
+            <button 
+              *ngFor="let page of getPageNumbers()" 
+              class="page-number"
+              [class.active]="page === currentPage"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          </div>
+
+          <button 
+            class="pagination-btn" 
+            [class.disabled]="currentPage === totalPages"
+            (click)="nextPage()"
+          >
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="page-size-selector">
+          <label>Show:</label>
+          <select 
+            [(ngModel)]="pageSize" 
+            (ngModelChange)="applyFilters()"
+            class="page-size-select"
+          >
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+          <span>per page</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Router Outlet for nested routes -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

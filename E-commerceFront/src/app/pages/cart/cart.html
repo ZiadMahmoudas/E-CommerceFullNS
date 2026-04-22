@@ -1,0 +1,158 @@
+<!-- cart/cart.html - WITH COUPON SECTION -->
+<div class="cart-page-container">
+    
+    <div class="breadcrumb">
+        <span>Home / Cart</span>
+    </div>
+
+    <div class="cart-content-wrapper" *ngIf="!isLoading">
+        
+        <div class="products-section">
+            <div class="cart-table-header">
+                <span class="col-product">Product</span>
+                <span class="col-price">Price</span>
+                <span class="col-quantity">Quantity</span>
+                <span class="col-subtotal">Subtotal</span>
+            </div>
+
+            @if (cartData && cartData.items.length > 0) {
+                @for (item of cartData.items; track item.id) {
+                    <div class="cart-item-row">
+                        <div class="col-product">
+                            <img [src]="item.imageUrl" [alt]="item.productName" class="product-thumb">
+                            <span class="product-name">{{ item.productName }}</span>
+                        </div>
+
+                        <div class="col-price">${{ item.price | number:'1.0-0' }}</div>
+
+                        <div class="col-quantity">
+                            <input 
+                                type="number" 
+                                [value]="item.quantity" 
+                                (change)="updateQuantity(item.id, $any($event.target).value)"
+                                min="1"
+                                [max]="item.stock"
+                                class="quantity-input">
+                        </div>
+
+                        <div class="col-subtotal">
+                            ${{ item.subtotal | number:'1.0-0' }}
+                            <span class="remove-item" (click)="removeItem(item.id)">×</span>
+                        </div>
+                    </div>
+                }
+            } @else {
+                <div class="empty-cart-message">Your cart is empty.</div>
+            }
+
+            <div class="cart-actions">
+                <button class="btn-secondary" routerLink="/Home">Return To Shop</button>
+                <button class="btn-clear" (click)="clearCart()" [disabled]="!cartData || cartData.items.length === 0">
+                    Clear Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="summary-section" *ngIf="cartData">
+            <!-- ✅ COUPON BOX -->
+            <div class="coupon-box">
+                <div class="coupon-input-group">
+                    <input 
+                        type="text" 
+                        [(ngModel)]="couponCode" 
+                        placeholder="Enter Coupon Code"
+                        [disabled]="appliedCoupon !== null"
+                        class="coupon-input"
+                    >
+                    
+                    @if (!appliedCoupon) {
+                        <button 
+                            (click)="applyCoupon()" 
+                            class="btn-coupon"
+                            [disabled]="isApplyingCoupon || !couponCode"
+                        >
+                            <span *ngIf="!isApplyingCoupon">Apply Coupon</span>
+                            <span *ngIf="isApplyingCoupon">
+                                <i class="fas fa-spinner fa-spin"></i> Applying...
+                            </span>
+                        </button>
+                    } @else {
+                        <button 
+                            (click)="clearCoupon()" 
+                            class="btn-remove-coupon"
+                        >
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    }
+                </div>
+
+                <!-- ✅ Coupon Applied Success Message -->
+                @if (appliedCoupon) {
+                    <div class="coupon-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Coupon "{{ couponCode }}" applied successfully!</span>
+                    </div>
+                }
+            </div>
+            
+            <!-- ✅ CART TOTAL BOX -->
+            <div class="cart-total-box">
+                <h3 class="title">Cart Total</h3>
+                
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span class="value">${{ cartData.subtotal | number:'1.2-2' }}</span>
+                </div>
+
+                <!-- ✅ Coupon Discount Line -->
+                @if (couponDiscount > 0) {
+                    <div class="summary-line discount-line">
+                        <span>
+                            <i class="fas fa-tag"></i> Coupon Discount:
+                        </span>
+                        <span class="discount-value">-${{ couponDiscount | number:'1.2-2' }}</span>
+                    </div>
+                }
+                
+                <div class="summary-line shipping-line">
+                    <span>Shipping:</span>
+                    <span class="value">
+                        @if (isFreeShipping) {
+                            <span class="free-shipping">
+                                <i class="fas fa-gift"></i> FREE
+                            </span>
+                        } @else {
+                            ${{ cartData.shippingCost | number:'1.0-0' }}
+                        }
+                    </span>
+                </div>
+                
+                <div class="summary-line total-line">
+                    <span class="total-text">Total:</span>
+                    <span class="total-value">${{ getFinalTotal() | number:'1.2-2' }}</span>
+                </div>
+
+                <!-- ✅ Savings Display -->
+                @if (couponDiscount > 0 || isFreeShipping) {
+                    <div class="savings-info">
+                        <i class="fas fa-piggy-bank"></i>
+                        You're saving ${{ couponDiscount + (isFreeShipping ? cartData.shippingCost : 0) | number:'1.2-2' }}!
+                    </div>
+                }
+                
+                <button 
+                    class="btn-checkout" 
+                    (click)="processToCheckout()" 
+                    [disabled]="cartData.items.length === 0"
+                >
+                    <i class="fas fa-lock"></i> Process To Checkout
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div *ngIf="isLoading" class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i> Loading...
+    </div>
+</div>
